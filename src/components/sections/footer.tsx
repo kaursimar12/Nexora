@@ -1,14 +1,14 @@
 import { Logo } from "@/components/ui/logo";
 
 const links = [
-  { href: "#profile", label: "How it works" },
-  { href: "#bridge", label: "Find people" },
+  { href: "#story", label: "How it works" },
+  { href: "#explore", label: "Who it's for" },
   { href: "#contact", label: "Contact" },
 ];
 
 export function Footer() {
   return (
-    <footer className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-12 text-sm text-ink-3 sm:px-8 md:flex-row md:items-center">
+    <footer className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 px-5 py-12 text-sm text-ink-3 sm:px-8 lg:px-12 md:flex-row md:items-center">
       <div className="flex flex-col gap-2">
         <Logo className="text-ink" />
         <p>Everyone has something to offer.</p>

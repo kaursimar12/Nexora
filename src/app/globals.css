@@ -19,6 +19,9 @@
   --color-accent: #e4572e;
   --color-accent-strong: #c8441e;
   --color-accent-soft: #fbe6dc;
+  /* "Needs" — the counterpart to the accent's "offers" */
+  --color-need: #3552c8;
+  --color-need-soft: #e4e9fb;
 
   --shadow-card:
     0 1px 1px rgb(22 21 26 / 0.04), 0 2px 4px -1px rgb(22 21 26 / 0.04),
@@ -57,6 +60,14 @@
     100% {
       transform: scale(2.4);
       opacity: 0;
+    }
+  }
+  --animate-marquee: marquee 50s linear infinite;
+  --animate-marquee-reverse: marquee 50s linear infinite reverse;
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
     }
   }
   @keyframes spin-reverse {
@@ -99,7 +110,9 @@ body {
   .animate-float,
   .animate-ping-soft,
   .animate-spin-slow,
-  .animate-spin-slow-reverse {
+  .animate-spin-slow-reverse,
+  .animate-marquee,
+  .animate-marquee-reverse {
     animation: none !important;
   }
 }

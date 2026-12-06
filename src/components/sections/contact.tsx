@@ -59,8 +59,8 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" data-chapter="Contact" aria-labelledby="contact-title" className="relative py-24 md:py-32">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <section id="contact" data-chapter="Contact" aria-labelledby="contact-title" className="relative flex min-h-svh flex-col justify-center pb-12 pt-24 md:pb-16">
+      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)] gap-12 px-5 sm:px-8 lg:px-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div>
           <SectionIntro
             size="md"
@@ -71,7 +71,7 @@ export function Contact() {
                 Want to be part of it? <DrawnAccent className="text-accent">Let&apos;s talk.</DrawnAccent>
               </WordReveal>
             }
-            text="That's Nexora: you show what you offer, people find you, and the right people meet. Have a question, want early access or want to partner with us? Write to us and the team will get back to you."
+            text="That's Nexora: share what you have and what you need, and the right people nearby find each other. Have a question, want early access or want to partner with us? Write to us and the team will get back to you."
           />
           <ul className="mt-10 space-y-3">
             {contactTopics.map((t, i) => {
@@ -145,7 +145,7 @@ export function Contact() {
                   </div>
                 </fieldset>
 
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field label="Name" name="name" autoComplete="name" error={errors.name} />
                   <Field label="Email" name="email" type="email" autoComplete="email" error={errors.email} />
                 </div>

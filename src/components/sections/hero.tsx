@@ -1,345 +1,354 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
-import { ArrowDown } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowDown, Check, MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ProfileCard } from "@/components/ui/profile-card";
-import { RequestChip } from "@/components/ui/request-chip";
-import { DrawnAccent, WordReveal, WordRotator } from "@/components/motion/text";
-import { TiltCard } from "@/components/motion/card";
+import { LogoMark } from "@/components/ui/logo";
+import { WordReveal } from "@/components/motion/text";
+import { Mark } from "@/components/story/entity";
 import { useJoin } from "@/components/join/join-provider";
-import { people, type Person } from "@/lib/data";
+import { entities, heroScenarios } from "@/lib/story";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn, ease, scrollToId } from "@/lib/utils";
 
-type Placed = {
-  person: Person;
-  variant: "full" | "compact";
-  style: React.CSSProperties;
-  className: string;
-  depth: number;
-  delay: number;
-};
-
-const placed: Placed[] = [
-  { person: people.ananya, variant: "compact", style: { left: "0%", top: 40 }, className: "w-[232px] z-20", depth: 0.6, delay: 0.35 },
-  { person: people.harpreet, variant: "full", style: { right: "0%", top: 0 }, className: "w-[252px] z-10", depth: 0.35, delay: 0.5 },
-  { person: people.priya, variant: "full", style: { left: "21%", top: 150 }, className: "w-[276px] z-30", depth: 1, delay: 0.2 },
-  { person: people.suresh, variant: "compact", style: { right: "0%", top: 384 }, className: "w-[226px] z-20", depth: 0.75, delay: 0.65 },
-  { person: people.meera, variant: "compact", style: { left: "1%", top: 432 }, className: "w-[226px] z-20", depth: 0.5, delay: 0.8 },
-  { person: people.arjun, variant: "compact", style: { right: "12%", top: 486 }, className: "w-[226px] z-10", depth: 0.4, delay: 0.95 },
-];
-
-const howItWorks = [
-  { title: "People list what they offer", text: "Their services, past work and prices." },
-  { title: "Others search for what they need", text: "A tutor, a photographer, a repair…" },
-  { title: "Nexora connects them", text: "We show the people who fit best." },
-];
+const who = ["Individuals", "Families", "Shops", "Businesses", "Schools", "Suppliers", "Property owners", "Organisations"];
 
 export function Hero() {
   const { openJoin } = useJoin();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
   return (
-    <section ref={ref} id="top" data-chapter="Everyone" className="relative overflow-hidden pt-28 pb-20 md:pt-36 lg:pb-28">
-      {/* Atmosphere */}
+    <section id="top" className="relative flex min-h-svh flex-col justify-center overflow-hidden pb-10 pt-24 md:pt-28 lg:pb-12">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-dots [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_70%)]" />
-        <div className="absolute -right-40 -top-40 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(228_87_46/0.14),transparent)]" />
+        <div className="absolute inset-0 bg-dots [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-6">
-        {/* Copy */}
-        <div className="relative z-10">
+      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 sm:px-8 lg:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
+        <div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease }}
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/70 py-1 pl-1.5 pr-3.5 text-[13px] text-ink-2 backdrop-blur"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/70 py-1 pl-1.5 pr-3.5 text-[13px] text-ink-2"
           >
             <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-strong">Early access</span>
-            For everyone who offers — and everyone who needs
+            Built for India
           </motion.p>
 
-          <h1 className="mt-7 text-[clamp(2.9rem,5.6vw,4.9rem)] font-medium leading-[0.96] tracking-[-0.045em]">
-            <WordReveal trigger="mount" delay={0.1} stagger={0.08} className="block">
-              Everyone has
+          <h1 className="mt-6 text-[clamp(2.6rem,5vw,4.4rem)] font-medium leading-[1] tracking-[-0.045em]">
+            <WordReveal trigger="mount" delay={0.1} stagger={0.07} className="block">
+              Need something?
             </WordReveal>
-            <WordReveal trigger="mount" delay={0.26} stagger={0.08} className="block">
-              something to
-            </WordReveal>
-            <WordReveal trigger="mount" delay={0.42} className="block">
-              <DrawnAccent trigger="mount" delay={1} className="text-accent">
-                offer.
-              </DrawnAccent>
+            <WordReveal trigger="mount" delay={0.35} stagger={0.07} className="block text-accent">
+              Someone nearby provides it.
             </WordReveal>
           </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.45 }}
-            className="mt-6 max-w-lg text-lg leading-relaxed text-ink-2 md:text-xl"
-          >
-            Nexora is one place where anyone can show what they offer (a skill, a service or a business) and anyone can
-            find the person they need. Tutors, photographers, web designers, home bakers, repair experts and more.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 0.5 }}
-            className="mt-4 flex flex-wrap items-baseline gap-x-1.5 text-[15px] text-ink md:text-base"
+            className="mt-6 max-w-lg text-lg leading-relaxed text-ink-2"
           >
-            <span className="relative mr-1 flex size-2 self-center" aria-hidden>
-              <span className="absolute inset-0 animate-ping-soft rounded-full bg-accent" />
-              <span className="relative size-2 rounded-full bg-accent" />
-            </span>
-            Right now, someone near you is looking for a
-            <WordRotator
-              words={["maths tutor.", "wedding photographer.", "web designer.", "home baker.", "AC technician.", "yoga teacher."]}
-              className="font-medium text-accent-strong"
-            />
+            Nexora connects people, families, shops and businesses who{" "}
+            <span className="font-medium text-need">need something</span> with the ones who{" "}
+            <span className="font-medium text-accent-strong">can provide it</span>. Post what you need, list what you offer,
+            and connect.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.55 }}
+            transition={{ duration: 0.9, ease, delay: 0.6 }}
             className="mt-8 flex flex-wrap gap-3"
           >
-            <Button size="lg" variant="primary" onClick={() => scrollToId("profile")}>
+            <Button size="lg" variant="primary" onClick={() => scrollToId("story")}>
               See how it works
-              <ArrowDown className="size-4 transition-transform group-hover/btn:translate-y-0.5" aria-hidden />
+              <ArrowDown className="size-4" aria-hidden />
             </Button>
-            <Button size="lg" variant="secondary" onClick={() => openJoin("offer")}>
-              Show What You Do
+            <Button size="lg" variant="secondary" onClick={() => openJoin("both")}>
+              Join early access
             </Button>
           </motion.div>
 
-          <HowItWorks />
-        </div>
-
-        {/* Desktop composition */}
-        <div className="relative hidden h-[640px] lg:block" aria-label="Example profiles on Nexora" role="img">
-          <HeroThreads />
-          {placed.map((p) => (
-            <ParallaxCard key={p.person.id} item={p} progress={scrollYProgress} />
-          ))}
-          <ParallaxLayer progress={scrollYProgress} depth={1.2} className="absolute left-[16%] top-[582px] z-40">
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1, ease, delay: 1.1 }}
-            >
-              <div className="relative">
-                <span className="absolute -left-1 -top-1 size-3 rounded-full bg-accent" aria-hidden>
-                  <span className="absolute inset-0 animate-ping-soft rounded-full bg-accent" />
-                </span>
-                <RequestChip who={people.nikhil} text="Looking for a wedding photographer" status="Searching in Jaipur" />
-              </div>
-            </motion.div>
-          </ParallaxLayer>
-        </div>
-
-        {/* Mobile / tablet composition */}
-        <div className="relative lg:hidden" aria-label="Example profiles on Nexora" role="img">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {[people.priya, people.harpreet, people.ananya, people.meera].map((person, i) => (
-              <motion.div
-                key={person.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease, delay: 0.5 + i * 0.1 }}
-                className={cn(i > 1 && "hidden sm:block")}
-              >
-                <ProfileCard person={person} variant="compact" />
-              </motion.div>
-            ))}
-          </div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease, delay: 1 }}
-            className="mt-3 flex justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, delay: 0.8 }}
+            className="mt-10"
           >
-            <RequestChip who={people.nikhil} text="Looking for a wedding photographer" status="Searching in Jaipur" />
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-3">For everyone who needs or offers something</p>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {who.map((w) => (
+                <li key={w} className="rounded-full border border-line bg-paper px-2.5 py-1 text-[12px] text-ink-2">
+                  {w}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </div>
+
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.3 }}>
+          <MatchDemo />
+        </motion.div>
       </div>
     </section>
   );
 }
 
-function ParallaxLayer({
-  progress,
-  depth,
-  className,
-  style,
-  children,
-}: {
-  progress: MotionValue<number>;
-  depth: number;
-  className?: string;
-  style?: React.CSSProperties;
-  children: React.ReactNode;
-}) {
-  const y = useTransform(progress, [0, 1], [0, -140 * depth]);
-  return (
-    <motion.div className={className} style={{ ...style, y }}>
-      {children}
-    </motion.div>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* The demo: post a requirement → matching offers → connect            */
+/* ------------------------------------------------------------------ */
 
-function ParallaxCard({ item, progress }: { item: Placed; progress: MotionValue<number> }) {
-  const isPhotographer = item.person.id === "harpreet";
-  return (
-    <ParallaxLayer progress={progress} depth={item.depth} className={cn("absolute", item.className)} style={item.style}>
-      <motion.div
-        initial={{ opacity: 0, y: 32, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1.1, ease, delay: item.delay }}
-      >
-        <div className="animate-float" style={{ animationDelay: `${-item.delay * 4}s` }}>
-          <TiltCard max={item.variant === "full" ? 8 : 10} radius={item.variant === "full" ? "rounded-[1.25rem]" : "rounded-2xl"}>
-          <ProfileCard
-            person={item.person}
-            variant={item.variant}
-            priority
-            badge={
-              isPhotographer ? (
-                <motion.span
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, ease, delay: 2.6 }}
-                  className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-medium text-white"
-                >
-                  Match
-                </motion.span>
-              ) : item.person.id === "priya" ? (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
-                  <span className="size-1.5 rounded-full bg-emerald-500" />
-                  Available
-                </span>
-              ) : undefined
-            }
-          />
-          </TiltCard>
-        </div>
-      </motion.div>
-    </ParallaxLayer>
-  );
-}
+type Phase = 0 | 1 | 2 | 3 | 4; // typing, searching, results, best match, connected
 
-/**
- * The three-step idea. Cards stagger in, then a highlight walks 1 → 2 → 3 on a loop
- * (with a filling progress line) so the flow reads at a glance.
- */
-function HowItWorks() {
+function MatchDemo() {
   const reduce = usePrefersReducedMotion();
-  const [active, setActive] = useState(0);
-  const STEP_MS = 2400;
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const next = useCallback(() => setIndex((i) => (i + 1) % heroScenarios.length), []);
 
+  return (
+    <div onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+      <div className="mb-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Examples">
+        {heroScenarios.map((x, i) => (
+          <button
+            key={x.tab}
+            type="button"
+            role="tab"
+            aria-selected={i === index}
+            onClick={() => setIndex(i)}
+            className={cn(
+              "relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent",
+              i === index ? "text-white" : "text-ink-2 hover:text-ink",
+            )}
+          >
+            {i === index && <motion.span layoutId="demo-tab" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+            <span className="relative">{x.tab}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="overflow-hidden rounded-3xl border border-line bg-paper shadow-lift">
+        <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+          <span className="grid size-6 place-items-center rounded-full bg-ink text-white">
+            <LogoMark className="h-2.5 w-4" />
+          </span>
+          <span className="text-sm font-medium">Nexora</span>
+          <span className="ml-auto rounded-full bg-canvas px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-3">
+            Illustrative preview
+          </span>
+        </div>
+        <div className="relative h-[452px]" aria-live="polite">
+          <AnimatePresence mode="wait">
+            <Scenario
+              key={index}
+              index={index}
+              reduce={reduce}
+              paused={paused}
+              onDone={next}
+            />
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** One run of the demo. Remounts for each example, so it always starts from the beginning. */
+function Scenario({ index, reduce, paused, onDone }: { index: number; reduce: boolean; paused: boolean; onDone: () => void }) {
+  const s = heroScenarios[index];
+  const seeker = entities[s.seeker];
+  const best = s.results[0];
+  const [phase, setPhase] = useState<Phase>(reduce ? 4 : 0);
+  const [typed, setTyped] = useState(reduce ? s.need.length : 0);
+
+  // Type → search → results → best match → connected.
   useEffect(() => {
     if (reduce) return;
-    const id = window.setInterval(() => setActive((a) => (a + 1) % howItWorks.length), STEP_MS);
-    return () => window.clearInterval(id);
-  }, [reduce]);
+    const timers = [
+      window.setTimeout(() => setPhase(1), 1500),
+      window.setTimeout(() => setPhase(2), 2300),
+      window.setTimeout(() => setPhase(3), 3700),
+      window.setTimeout(() => setPhase(4), 4700),
+    ];
+    const typer = window.setInterval(() => setTyped((t) => Math.min(s.need.length, t + 1)), 1300 / s.need.length);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearInterval(typer);
+    };
+  }, [reduce, s.need.length]);
+
+  // Then move on to the next example.
+  useEffect(() => {
+    if (reduce || paused || phase !== 4) return;
+    const id = window.setTimeout(onDone, 3400);
+    return () => clearTimeout(id);
+  }, [phase, paused, reduce, onDone]);
+
+  // Where the connection line starts (the requirement) and ends (the best match).
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const reqRef = useRef<HTMLDivElement>(null);
+  const bestRef = useRef<HTMLLIElement>(null);
+  const [line, setLine] = useState<{ y1: number; y2: number } | null>(null);
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (phase < 3 || !body) return;
+    const ro = new ResizeObserver(() => {
+      if (!reqRef.current || !bestRef.current) return;
+      const top = body.getBoundingClientRect().top;
+      const a = reqRef.current.getBoundingClientRect();
+      const b = bestRef.current.getBoundingClientRect();
+      setLine({ y1: a.top - top + 34, y2: b.top - top + b.height / 2 });
+    });
+    ro.observe(body);
+    return () => ro.disconnect();
+  }, [phase]);
 
   return (
-    <motion.ol
-      aria-label="How Nexora works"
-      initial="hidden"
-      animate="show"
-      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.7 } } }}
-      className="mt-10 grid max-w-lg gap-2 sm:grid-cols-3"
+    <motion.div
+      ref={bodyRef}
+      className="relative h-full p-4 pl-10 sm:p-5 sm:pl-12"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10, transition: { duration: 0.2 } }}
+      transition={{ duration: 0.4, ease }}
     >
-      {howItWorks.map((s, i) => {
-        const on = !reduce && i === active;
-        return (
-          <motion.li
-            key={s.title}
-            variants={{
-              hidden: { opacity: 0, y: 18, scale: 0.96 },
-              show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease } },
-            }}
-          >
-            <TiltCard max={8} className="h-full">
-              <div
+      {/* Connection line from the requirement to the best match */}
+      <svg className="pointer-events-none absolute left-0 top-0 h-full w-12" aria-hidden>
+        <defs>
+          <linearGradient id={`demo-line-${index}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--color-need)" />
+            <stop offset="1" stopColor="var(--color-accent)" />
+          </linearGradient>
+        </defs>
+        {phase >= 3 && line && (
+          <motion.path
+            d={`M 44 ${line.y1} C 14 ${line.y1}, 14 ${line.y2}, 44 ${line.y2}`}
+            fill="none"
+            stroke={`url(#demo-line-${index})`}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            initial={{ pathLength: reduce ? 1 : 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.6, ease }}
+          />
+        )}
+      </svg>
+
+      {/* Requirement */}
+      <div ref={reqRef} className="rounded-2xl border border-need/30 bg-need-soft/50 p-3.5">
+        <div className="flex items-center gap-2.5">
+          <Mark item={seeker} size={40} />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[14px] font-medium leading-tight">{seeker.name}</p>
+            <p className="text-[11.5px] text-ink-3">{seeker.kind}</p>
+          </div>
+          <span className="rounded-full bg-need px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-white">Requirement</span>
+        </div>
+        <p className="mt-3 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-need">Looking for</p>
+        <p className="mt-0.5 min-h-[1.5rem] text-[16px] font-medium leading-snug tracking-tight">
+          {s.need.slice(0, typed)}
+          {phase === 0 && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-blink bg-ink" />}
+        </p>
+        <p className="mt-1.5 flex items-center gap-1 text-[12px] text-ink-3">
+          <MapPin className="size-3.5" aria-hidden /> {s.area}
+        </p>
+      </div>
+
+      {/* Status */}
+      <div className="mt-4 flex h-6 items-center gap-2 text-[12.5px] text-ink-2">
+        {phase === 1 && (
+          <>
+            <Search className="size-3.5 text-ink-3" aria-hidden />
+            Finding people who offer this nearby…
+            <span className="relative ml-1 h-1 w-16 overflow-hidden rounded-full bg-line">
+              <motion.span
+                className="absolute inset-y-0 w-6 rounded-full bg-accent"
+                initial={{ x: -24 }}
+                animate={{ x: 64 }}
+                transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </span>
+          </>
+        )}
+        {phase >= 2 && (
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <span className="font-medium text-ink">{s.results.length} offers</span> match this requirement
+          </motion.span>
+        )}
+      </div>
+
+      {/* Matching offers */}
+      <ul className="mt-2 space-y-2">
+        {phase >= 2 &&
+          s.results.map((r, i) => {
+            const isBest = i === 0 && phase >= 3;
+            return (
+              <motion.li
+                key={r.id}
+                ref={i === 0 ? bestRef : undefined}
+                initial={{ opacity: 0, y: reduce ? 0 : 14 }}
+                animate={{ opacity: phase >= 3 && i > 0 ? 0.55 : 1, y: 0 }}
+                transition={{ duration: 0.45, ease, delay: phase === 2 ? i * 0.15 : 0 }}
                 className={cn(
-                  "relative flex h-full gap-3 overflow-hidden rounded-2xl border bg-paper/80 p-3 backdrop-blur transition-[border-color,box-shadow,transform] duration-500 sm:flex-col sm:gap-2",
-                  on ? "-translate-y-0.5 border-accent/50 shadow-card" : "border-line",
+                  "flex items-center gap-2.5 rounded-2xl border bg-paper p-2.5 transition-[box-shadow,border-color] duration-300",
+                  isBest ? "border-accent shadow-glow" : "border-line",
                 )}
               >
-                <motion.span
-                  animate={on ? { scale: [1, 1.18, 1] } : { scale: 1 }}
-                  transition={{ duration: 0.5, ease }}
-                  className={cn(
-                    "grid size-7 shrink-0 place-items-center rounded-full font-mono text-[11px] font-medium transition-colors duration-500",
-                    on ? "bg-accent text-white" : "bg-accent-soft text-accent-strong",
-                  )}
-                >
-                  {i + 1}
-                </motion.span>
-                <span>
-                  <span className="block text-sm font-medium leading-snug">{s.title}</span>
-                  <span className="mt-0.5 block text-xs leading-snug text-ink-3">{s.text}</span>
-                </span>
-                {/* Progress line while this step is active */}
-                {on && (
-                  <motion.span
-                    key={`bar-${active}`}
-                    aria-hidden
-                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent"
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: STEP_MS / 1000, ease: "linear" }}
-                  />
+                <Mark item={r} size={36} />
+                <div className="min-w-0 flex-1">
+                  <p className="flex min-w-0 items-center gap-1.5 text-[13.5px] font-medium leading-tight">
+                    <span className="truncate">{r.name}</span>
+                    {isBest && (
+                      <span className="hidden shrink-0 rounded-full bg-accent-soft px-1.5 py-px text-[9.5px] font-medium text-accent-strong min-[420px]:inline">
+                        Best match
+                      </span>
+                    )}
+                  </p>
+                  <p className="truncate text-[12px] text-ink-2">
+                    <span className="text-accent-strong">Offers</span> {r.offer}
+                  </p>
+                </div>
+                <span className="hidden shrink-0 text-[11px] text-ink-3 sm:block">{r.distance}</span>
+                {i === 0 && phase >= 3 && (
+                  <span
+                    className={cn(
+                      "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-medium text-white transition-colors duration-300",
+                      phase === 4 ? "bg-emerald-600" : "bg-ink",
+                    )}
+                  >
+                    {phase === 4 ? (
+                      <>
+                        <Check className="size-3" strokeWidth={3} aria-hidden /> Connected
+                      </>
+                    ) : (
+                      "Connect"
+                    )}
+                  </span>
                 )}
-              </div>
-            </TiltCard>
-          </motion.li>
-        );
-      })}
-    </motion.ol>
-  );
-}
+              </motion.li>
+            );
+          })}
+      </ul>
 
-/** Faint threads behind the cards, plus one accent thread that "finds" the photographer. */
-function HeroThreads() {
-  // Coordinates are in the composition's design space (600 × 640).
-  const faint = [
-    "M 120 70 C 180 128, 204 154, 252 192",
-    "M 226 462 C 260 480, 280 500, 302 512",
-    "M 400 300 C 430 330, 440 360, 470 400",
-  ];
-  return (
-    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden>
-      {faint.map((d, i) => (
-        <motion.path
-          key={d}
-          d={d}
-          fill="none"
-          stroke="var(--color-ink)"
-          strokeOpacity={0.12}
-          strokeWidth={1}
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.4, ease, delay: 0.9 + i * 0.2 }}
-        />
-      ))}
-      <motion.path
-        d="M 392 604 C 560 590, 600 400, 520 212"
-        fill="none"
-        stroke="var(--color-accent)"
-        strokeWidth={1.5}
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 1.3, ease, delay: 1.5 }}
-      />
-    </svg>
+      {/* Result */}
+      {phase === 4 && (
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease, delay: 0.15 }}
+          className="mt-4 flex items-center gap-3 rounded-2xl bg-ink px-3.5 py-3 text-white"
+        >
+          <span className="flex -space-x-2">
+            <Mark item={seeker} size={28} className="ring-2 ring-ink" />
+            <Mark item={best} size={28} className="ring-2 ring-ink" />
+          </span>
+          <p className="text-[12.5px] leading-snug">
+            <span className="font-medium">{seeker.name}</span> and <span className="font-medium">{best.name}</span> are now connected.
+          </p>
+        </motion.div>
+      )}
+    </motion.div>
   );
 }

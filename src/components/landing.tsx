@@ -4,15 +4,15 @@ import { MotionConfig } from "motion/react";
 import { JoinProvider } from "@/components/join/join-provider";
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
-import { ProfileBuilder } from "@/components/sections/profile-builder";
-import { Bridge } from "@/components/sections/bridge";
+import { StreetStory } from "@/components/sections/street-story";
+import { Explore } from "@/components/sections/explore";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
 
 /**
  * The landing page in four sections:
- * everyone has something to offer → add your profile and get found →
- * the right people find each other → contact us.
+ * hero (a live demo of a need meeting an offer) → how it works (the street story) →
+ * who it is for → contact.
  */
 export function Landing() {
   return (
@@ -21,8 +21,8 @@ export function Landing() {
         <Navbar />
         <main>
           <Hero />
-          <ProfileBuilder />
-          <Bridge />
+          <StreetStory />
+          <Explore />
           <Contact />
         </main>
         <Footer />

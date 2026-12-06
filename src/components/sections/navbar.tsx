@@ -9,8 +9,8 @@ import { useJoin } from "@/components/join/join-provider";
 import { cn, ease } from "@/lib/utils";
 
 const links = [
-  { href: "#profile", label: "How it works" },
-  { href: "#bridge", label: "Find people" },
+  { href: "#story", label: "How it works" },
+  { href: "#explore", label: "Who it's for" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -37,7 +37,7 @@ export function Navbar() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease }}
         className={cn(
-          "relative mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-500",
+          "relative mx-auto flex h-14 max-w-[1536px] items-center justify-between rounded-full border pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-500",
           scrolled || open
             ? "border-line/80 bg-paper/95 shadow-card backdrop-blur-xl"
             : "border-transparent bg-transparent",
@@ -96,7 +96,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.3, ease }}
-            className="mx-auto mt-2 max-w-6xl origin-top rounded-3xl border border-line bg-paper/95 p-3 shadow-lift backdrop-blur-xl lg:hidden"
+            className="mx-auto mt-2 max-w-[1536px] origin-top rounded-3xl border border-line bg-paper/95 p-3 shadow-lift backdrop-blur-xl lg:hidden"
           >
             <ul className="flex flex-col">
               {links.map((l) => (

@@ -23,3 +23,25 @@ names, roles and details on the site are illustrative.
 | sunita.jpg | https://unsplash.com/photos/woman-wearing-red-and-grey-long-sleeved-floral-dress-smiling-between-buildings-MkPINODL-Tw |
 | suresh.jpg | https://unsplash.com/photos/a-man-in-a-military-uniform-posing-for-a-picture-VMeGmPHWyhM |
 | vikram.jpg | https://unsplash.com/photos/man-in-a-patterned-shirt-smiles-at-the-camera-g6viM4Ky6GY |
+
+| aanya-k.jpg | Face crop of https://unsplash.com/photos/a-young-woman-in-a-green-sari-smiles-warmly-outdoors-ws388aWhWwM (Unsplash License; used for the character Aanya Kapoor) |
+| kabir-malhotra.jpg | Face crop of https://www.pexels.com/photo/39351225/ (Pexels License; same photo as scenes/kabir-floor.jpg, so the character Kabir Malhotra looks the same everywhere) |
+
+## Scene photos (public/scenes)
+
+From Pexels, used under the Pexels License (https://www.pexels.com/license/): free to use, no attribution required, except use-conference.jpg, which is CC BY 4.0 and needs the credit below.
+Photos with visible real brand names were deliberately not used.
+
+| File | Source photo |
+| --- | --- |
+| aanya-serum.jpg | https://www.pexels.com/photo/7796460/ (serum bottle with dried flowers, no branding) |
+| aanya-packaging.jpg | https://www.pexels.com/photo/product-packaging-samples-8015474/ |
+| kabir-floor.jpg | https://www.pexels.com/photo/39351225/ (man working on a factory line) |
+| kabir-line.jpg | https://www.pexels.com/photo/industrial-glass-bottle-production-line-36423801/ |
+| kabir-filling.jpg | https://www.pexels.com/photo/plastic-bottle-on-production-line-at-factory-18631423/ (cropped on the site so the branded bottle is not shown) |
+| kabir-lab.jpg | https://www.pexels.com/photo/woman-wearing-gloves-in-a-laboratory-20404984/ |
+| finished.jpg | https://www.pexels.com/photo/cosmetic-bottles-in-close-up-shot-6167863/ |
+| use-carpenter.jpg | https://www.pexels.com/photo/18947392/ (carpenter in his workshop, Nagpur) |
+| use-conference.jpg | Wikimedia Commons, "Audience-Participants - Closing Ceremony - WikiConference India 2026 - Kochi 2026-09-06 05317.jpg" by Gangulybiswarup, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), resized |
+| use-office.jpg | https://www.pexels.com/photo/spacious-modern-office-interior-with-glass-partitions-40325299/ |
+| use-garments.jpg | https://www.pexels.com/photo/textile-worker-operating-sewing-machine-in-factory-31030993/ |

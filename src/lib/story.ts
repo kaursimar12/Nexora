@@ -1,25 +1,26 @@
 /**
- * Story content for the landing page. Every name here is illustrative: these
- * are examples of the kinds of people and organisations Nexora is for, not users.
- * Deliberately broader than freelancing: shops, families, property owners,
- * schools, brands, suppliers, organisers and organisations.
+ * Example content for the landing page. Every name here is fictional: these are
+ * examples of the kinds of people and businesses Nexora is for, not users.
+ * Built around the story of Aanya (a skincare founder) and Kabir (a cosmetics
+ * manufacturer), and the other industries the story visits. Deliberately broader
+ * than freelancing: founders, manufacturers, studios, organisers, property owners,
+ * brands and families, each able to offer something and need something.
  */
 import {
+  Armchair,
   Building2,
-  Camera,
-  CookingPot,
-  Factory,
-  HandHeart,
+  FlaskConical,
+  House,
+  Lamp,
   Package,
-  PartyPopper,
-  Printer,
-  School,
+  Shirt,
+  Speaker,
   Store,
-  Wheat,
+  Warehouse,
   type LucideIcon,
 } from "lucide-react";
 
-/** Anyone on Nexora: a person, a family or an organisation. Shown with a photo or a logo tile. */
+/** Anyone on Nexora: a person, a family or a business. Shown with a photo or a logo tile. */
 export type Entity = {
   id: string;
   name: string;
@@ -27,133 +28,89 @@ export type Entity = {
   city: string;
   photo?: string;
   icon?: LucideIcon;
-  /** Logo tile colours for organisations: [background, foreground]. */
+  /** Logo tile colours for businesses: [background, foreground]. */
   tone?: [string, string];
   need: string;
   offer: string;
-  /** What life looks like without Nexora. */
-  status: string;
 };
 
 const e = <T extends Entity>(x: T) => x;
 
 export const entities = {
-  mehta: e({
-    id: "mehta",
-    name: "Mehta Sweets",
-    kind: "Sweet shop",
-    city: "Mumbai",
-    icon: Store,
-    tone: ["#fbe3c8", "#9a5a12"],
-    need: "Photographer for Diwali catalogue",
-    offer: "Sweet boxes for weddings",
-    status: "Asked around. No one free.",
+  aanya: e({
+    id: "aanya",
+    name: "Aanya Kapoor",
+    kind: "Skincare founder",
+    city: "Bengaluru",
+    photo: "/people/aanya-k.jpg",
+    need: "A manufacturer for her first batch",
+    offer: "Skincare for boutique stores",
   }),
-  harpreet: e({
-    id: "harpreet",
-    name: "Harpreet Singh",
-    kind: "Photographer",
+  sarvam: e({
+    id: "sarvam",
+    name: "Sarvam Cosmetic Labs",
+    kind: "Run by Kabir Malhotra",
+    city: "Vapi",
+    photo: "/people/kabir-malhotra.jpg",
+    need: "A supplier for droppers and cartons",
+    offer: "Serums, creams and lotions, from 2,000 units",
+  }),
+  kaya: e({
+    id: "kaya",
+    name: "Studio Kaya Interiors",
+    kind: "Interior design studio",
     city: "Mumbai",
-    photo: "/people/harpreet.jpg",
-    need: "Studio lights on rent",
-    offer: "Product & event photography",
-    status: "Waiting for referrals",
+    icon: Lamp,
+    tone: ["#efe6d6", "#7a5a1e"],
+    need: "Custom furniture for a 40-room hotel",
+    offer: "Hotel and office interiors",
+  }),
+  sheesham: e({
+    id: "sheesham",
+    name: "Sheesham Works",
+    kind: "Furniture manufacturer",
+    city: "Jodhpur",
+    icon: Armchair,
+    tone: ["#f3e1d2", "#8a4b23"],
+    need: "Commercial projects for the next quarter",
+    offer: "Solid-wood furniture, made to order",
+  }),
+  ritu: e({
+    id: "ritu",
+    name: "Ritu Menon",
+    kind: "Conference organiser",
+    city: "Bengaluru",
+    photo: "/people/priya.jpg",
+    need: "Stage, lighting and AV for 1,500 guests",
+    offer: "Conference planning",
+  }),
+  rajesh: e({
+    id: "rajesh",
+    name: "Rajesh Patel",
+    kind: "Commercial property owner",
+    city: "Pune",
+    photo: "/people/raj.jpg",
+    need: "A facility management company",
+    offer: "An 8,000 sq ft office floor in Baner",
+  }),
+  nila: e({
+    id: "nila",
+    name: "Nila Studio",
+    kind: "Fashion label",
+    city: "Jaipur",
+    icon: Shirt,
+    tone: ["#e2e7f6", "#33468f"],
+    need: "A garment manufacturer for small batches",
+    offer: "Hand-block printed clothing",
   }),
   iyer: e({
     id: "iyer",
     name: "The Iyer family",
-    kind: "Family",
+    kind: "Moving to Pune",
     city: "Pune",
     photo: "/people/divya.jpg",
-    need: "2BHK to rent near a school",
-    offer: "Furniture to sell before moving",
-    status: "Scrolling six property groups",
-  }),
-  patel: e({
-    id: "patel",
-    name: "Rajesh Patel",
-    kind: "Property owner",
-    city: "Pune",
-    photo: "/people/raj.jpg",
-    need: "Painter before new tenants",
-    offer: "2BHK flat for rent, Kothrud",
-    status: "Flat empty for two months",
-  }),
-  ananya: e({
-    id: "ananya",
-    name: "Ananya Rao",
-    kind: "Maths teacher",
-    city: "Pune",
-    photo: "/people/ananya.jpg",
-    need: "Room for evening batches",
-    offer: "Maths tuition, Class 8–10",
-    status: "Teaching from her living room",
-  }),
-  school: e({
-    id: "school",
-    name: "Little Steps School",
-    kind: "School",
-    city: "Pune",
-    icon: School,
-    tone: ["#dfeadb", "#2f6a3a"],
-    need: "Weekend art teacher",
-    offer: "Classrooms free after 4 pm",
-    status: "Rooms empty every evening",
-  }),
-  spice: e({
-    id: "spice",
-    name: "Spice Route Foods",
-    kind: "Food brand",
-    city: "Indore",
-    icon: Wheat,
-    tone: ["#fde0d6", "#a2391b"],
-    need: "Packaging supplier, 5,000/month",
-    offer: "Wholesale masalas",
-    status: "Calling old contacts",
-  }),
-  shree: e({
-    id: "shree",
-    name: "Shree Packaging",
-    kind: "Supplier",
-    city: "Indore",
-    icon: Package,
-    tone: ["#e2e7f6", "#33468f"],
-    need: "Delivery partner in Indore",
-    offer: "Custom-printed food pouches",
-    status: "Machines idle half the week",
-  }),
-  utsav: e({
-    id: "utsav",
-    name: "Utsav Events",
-    kind: "Event organiser",
-    city: "Jaipur",
-    icon: PartyPopper,
-    tone: ["#f3dff0", "#7c2f73"],
-    need: "Caterer for a 300-guest wedding",
-    offer: "Wedding & event planning",
-    status: "Posted in five WhatsApp groups",
-  }),
-  annapurna: e({
-    id: "annapurna",
-    name: "Annapurna Caterers",
-    kind: "Caterer",
-    city: "Jaipur",
-    icon: CookingPot,
-    tone: ["#f6ead0", "#7d5a10"],
-    need: "Serving staff for December",
-    offer: "Catering for up to 500 guests",
-    status: "Bookings only by word of mouth",
-  }),
-  ngo: e({
-    id: "ngo",
-    name: "Green Mumbai Collective",
-    kind: "Organisation",
-    city: "Mumbai",
-    icon: HandHeart,
-    tone: ["#d9eeea", "#1f6158"],
-    need: "Volunteers and a printing partner",
-    offer: "Weekend clean-up drives",
-    status: "",
+    need: "A 2BHK to rent near a school",
+    offer: "Furniture to sell before the move",
   }),
 };
 export type EntityId = keyof typeof entities;
@@ -162,7 +119,7 @@ export type EntityId = keyof typeof entities;
 /* Hero demo: a requirement is posted, matching offers appear          */
 /* ------------------------------------------------------------------ */
 
-/** A result in the demo: either one of the story entities or a one-off example. */
+/** A result in the demo: either one of the entities above or a one-off example. */
 export type Result = {
   id: string;
   name: string;
@@ -181,60 +138,70 @@ const fromEntity = (id: EntityId, distance: string): Result => {
 
 export const heroScenarios: Array<{ tab: string; seeker: EntityId; need: string; area: string; results: Result[] }> = [
   {
-    tab: "Shop → Photographer",
-    seeker: "mehta",
-    need: "A photographer for our Diwali catalogue",
-    area: "Andheri, Mumbai",
+    tab: "Skincare",
+    seeker: "aanya",
+    need: "A skincare manufacturer for our first batch",
+    area: "Anywhere in India",
     results: [
-      fromEntity("harpreet", "2.1 km"),
-      { id: "lens", name: "Lens & Light Studio", kind: "Photo studio", icon: Camera, tone: ["#e8e4f6", "#4b3a8f"], offer: "Studio product shoots", distance: "4.8 km" },
-      { id: "sneha", name: "Sneha Rao", kind: "Photographer", photo: "/people/sneha.jpg", offer: "Festive & food photography", distance: "6.0 km" },
+      fromEntity("sarvam", "Vapi"),
+      { id: "vedika", name: "Vedika Formulations", kind: "Manufacturer", icon: FlaskConical, tone: ["#efe6d6", "#7a5a1e"], offer: "Herbal and ayurvedic skincare", distance: "Baddi" },
+      { id: "purefill", name: "Pure Fill Packaging", kind: "Supplier", icon: Package, tone: ["#e2e7f6", "#33468f"], offer: "Bottles, droppers and cartons", distance: "Daman" },
     ],
   },
   {
-    tab: "Family → Home",
+    tab: "Hospitality",
+    seeker: "kaya",
+    need: "Custom furniture for a 40-room hotel",
+    area: "Delivery to Goa",
+    results: [
+      fromEntity("sheesham", "Jodhpur"),
+      { id: "teak", name: "Malabar Teak Co.", kind: "Furniture maker", icon: Armchair, tone: ["#e3ece8", "#2f5f4f"], offer: "Teak furniture for hotels", distance: "Kochi" },
+      { id: "forma", name: "Forma Metalworks", kind: "Fabricator", icon: Warehouse, tone: ["#e4e7ea", "#3b4650"], offer: "Metal frames and fittings", distance: "Pune" },
+    ],
+  },
+  {
+    tab: "Events",
+    seeker: "ritu",
+    need: "Stage, lighting and AV for 1,500 guests",
+    area: "Bengaluru",
+    results: [
+      { id: "lumen", name: "Lumen Event Productions", kind: "Event production", icon: Speaker, tone: ["#f3dff0", "#7c2f73"], offer: "Stage, lighting and AV", distance: "Bengaluru" },
+      { id: "soundcraft", name: "Deccan Sound & Light", kind: "Equipment rental", icon: Speaker, tone: ["#e2e7f6", "#33468f"], offer: "Sound and lighting on rent", distance: "Hyderabad" },
+      { id: "stagehaus", name: "Stagehaus Fabrication", kind: "Set builder", icon: Warehouse, tone: ["#efe6d6", "#7a5a1e"], offer: "Custom stage sets", distance: "Chennai" },
+    ],
+  },
+  {
+    tab: "Fashion",
+    seeker: "nila",
+    need: "A garment manufacturer for small batches",
+    area: "Rajasthan or Gujarat",
+    results: [
+      { id: "tiruppur", name: "Kovai Garments", kind: "Garment manufacturer", icon: Shirt, tone: ["#e3ece8", "#2f5f4f"], offer: "Small-batch production, 300 pieces up", distance: "Tiruppur" },
+      { id: "ahmedabad", name: "Sabarmati Stitch Works", kind: "Garment unit", icon: Shirt, tone: ["#fde0d6", "#a2391b"], offer: "Cotton and linen garments", distance: "Ahmedabad" },
+      { id: "sampling", name: "Pattern Room", kind: "Sampling studio", icon: Store, tone: ["#e4e7ea", "#3b4650"], offer: "Patterns and samples", distance: "Jaipur" },
+    ],
+  },
+  {
+    tab: "Home",
     seeker: "iyer",
     need: "A 2BHK to rent near a school",
     area: "Kothrud, Pune",
     results: [
-      fromEntity("patel", "1.2 km"),
-      { id: "green", name: "Green Acres Homes", kind: "Property manager", icon: Building2, tone: ["#dfeadb", "#2f6a3a"], offer: "2BHK & 3BHK flats", distance: "3.4 km" },
-      { id: "sunita", name: "Sunita Agarwal", kind: "Property owner", photo: "/people/sunita.jpg", offer: "2BHK near Karve Road", distance: "2.6 km" },
-    ],
-  },
-  {
-    tab: "Brand → Supplier",
-    seeker: "spice",
-    need: "A packaging supplier, 5,000 pouches a month",
-    area: "Indore",
-    results: [
-      fromEntity("shree", "5.0 km"),
-      { id: "packright", name: "PackRight Industries", kind: "Manufacturer", icon: Factory, tone: ["#e4e7ea", "#3b4650"], offer: "Pouches & cartons in bulk", distance: "11 km" },
-      { id: "malwa", name: "Malwa Print House", kind: "Printer", icon: Printer, tone: ["#fbe3c8", "#9a5a12"], offer: "Labels & printed pouches", distance: "7.2 km" },
-    ],
-  },
-  {
-    tab: "Organiser → Caterer",
-    seeker: "utsav",
-    need: "A caterer for a 300-guest wedding",
-    area: "Jaipur",
-    results: [
-      fromEntity("annapurna", "3.5 km"),
-      { id: "rajwada", name: "Rajwada Rasoi", kind: "Caterer", icon: CookingPot, tone: ["#fde0d6", "#a2391b"], offer: "Rajasthani thali, 200 guests", distance: "6.1 km" },
-      { id: "meera", name: "Meera Joshi", kind: "Home chef", photo: "/people/meera.jpg", offer: "Sweets for small functions", distance: "2.0 km" },
+      { id: "sunita", name: "Sunita Agarwal", kind: "Property owner", photo: "/people/sunita.jpg", offer: "2BHK near Karve Road", distance: "Pune" },
+      { id: "green", name: "Green Acres Homes", kind: "Property manager", icon: Building2, tone: ["#dfeadb", "#2f6a3a"], offer: "2BHK and 3BHK flats", distance: "Pune" },
+      { id: "kothrud", name: "Kothrud Rentals", kind: "Rental agency", icon: House, tone: ["#fbe3c8", "#9a5a12"], offer: "Family flats near schools", distance: "Pune" },
     ],
   },
 ];
 
-/** Section 3: everyone can be on both sides. */
+/** Who it's for: every profile can offer something and need something. */
 export const audiences: Array<{ label: string; entity: EntityId }> = [
-  { label: "Individuals", entity: "ananya" },
+  { label: "Entrepreneurs", entity: "aanya" },
+  { label: "Manufacturers", entity: "sarvam" },
+  { label: "Design studios", entity: "kaya" },
+  { label: "Makers", entity: "sheesham" },
+  { label: "Event organisers", entity: "ritu" },
+  { label: "Property owners", entity: "rajesh" },
+  { label: "Brands", entity: "nila" },
   { label: "Families", entity: "iyer" },
-  { label: "Shops", entity: "mehta" },
-  { label: "Businesses", entity: "spice" },
-  { label: "Institutions", entity: "school" },
-  { label: "Suppliers", entity: "shree" },
-  { label: "Property owners", entity: "patel" },
-  { label: "Organisations", entity: "ngo" },
 ];
-

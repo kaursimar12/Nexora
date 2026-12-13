@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDown, Check, MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "@/components/ui/logo";
@@ -12,35 +12,76 @@ import { entities, heroScenarios } from "@/lib/story";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn, ease, scrollToId } from "@/lib/utils";
 
-const who = ["Individuals", "Families", "Shops", "Businesses", "Schools", "Suppliers", "Property owners", "Organisations"];
+const who = ["Entrepreneurs", "Manufacturers", "Professionals", "Service providers", "Families", "Property owners", "Businesses", "Organisations"];
 
 export function Hero() {
   const { openJoin } = useJoin();
+  const reduce = usePrefersReducedMotion();
+
+  // As the visitor scrolls on, the copy and the demo drift up and fade at different speeds.
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const demoY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+
+  // The demo card leans gently toward the pointer.
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const rotateX = useSpring(rx, { stiffness: 120, damping: 18 });
+  const rotateY = useSpring(ry, { stiffness: 120, damping: 18 });
+  const onTilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 7);
+    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 5);
+  };
+  const endTilt = () => {
+    rx.set(0);
+    ry.set(0);
+  };
 
   return (
-    <section id="top" className="relative flex min-h-svh flex-col justify-center overflow-hidden pb-10 pt-24 md:pt-28 lg:pb-12">
+    <section ref={sectionRef} id="top" className="relative flex min-h-svh flex-col justify-center overflow-hidden pb-10 pt-24 md:pt-28 lg:pb-12">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-dots [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
+        {/* Two soft lights, one for each side, drifting slowly */}
+        <motion.div
+          className="absolute left-[8%] top-[18%] size-[420px] rounded-full bg-need/15 blur-[110px]"
+          animate={reduce ? undefined : { x: [0, 90, -30, 0], y: [0, 60, 120, 0] }}
+          transition={{ duration: 22, ease: "easeInOut", repeat: Infinity }}
+        />
+        <motion.div
+          className="absolute right-[6%] top-[30%] size-[480px] rounded-full bg-accent/15 blur-[120px]"
+          animate={reduce ? undefined : { x: [0, -110, 20, 0], y: [0, -50, 70, 0] }}
+          transition={{ duration: 26, ease: "easeInOut", repeat: Infinity }}
+        />
       </div>
 
       <div className="mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 sm:px-8 lg:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
-        <div>
+        <motion.div style={reduce ? undefined : { y: copyY, opacity: fade }}>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease }}
             className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/70 py-1 pl-1.5 pr-3.5 text-[13px] text-ink-2"
           >
-            <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-strong">Early access</span>
-            Built for India
+            <span className="relative rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-strong">
+              <span className="absolute -right-0.5 -top-0.5 flex size-2" aria-hidden>
+                <span className="absolute inset-0 animate-ping-soft rounded-full bg-accent" />
+                <span className="relative size-2 rounded-full bg-accent" />
+              </span>
+              Early access
+            </span>
+            Discover. Connect. Grow.
           </motion.p>
 
           <h1 className="mt-6 text-[clamp(2.6rem,5vw,4.4rem)] font-medium leading-[1] tracking-[-0.045em]">
             <WordReveal trigger="mount" delay={0.1} stagger={0.07} className="block">
-              Need something?
+              Everyone <Underline tone="need" delay={1.05}>needs</Underline> something.
             </WordReveal>
             <WordReveal trigger="mount" delay={0.35} stagger={0.07} className="block text-accent">
-              Someone nearby provides it.
+              Someone out there <Underline tone="offer" delay={1.35}>offers</Underline> it.
             </WordReveal>
           </h1>
 
@@ -50,10 +91,9 @@ export function Hero() {
             transition={{ duration: 0.9, ease, delay: 0.5 }}
             className="mt-6 max-w-lg text-lg leading-relaxed text-ink-2"
           >
-            Nexora connects people, families, shops and businesses who{" "}
-            <span className="font-medium text-need">need something</span> with the ones who{" "}
-            <span className="font-medium text-accent-strong">can provide it</span>. Post what you need, list what you offer,
-            and connect.
+            Nexora brings people, businesses and organisations together. Say what you{" "}
+            <span className="font-medium text-need">need</span>, show what you{" "}
+            <span className="font-medium text-accent-strong">offer</span>, and find the right connection.
           </motion.p>
 
           <motion.div
@@ -64,35 +104,110 @@ export function Hero() {
           >
             <Button size="lg" variant="primary" onClick={() => scrollToId("story")}>
               See how it works
-              <ArrowDown className="size-4" aria-hidden />
+              <motion.span
+                className="inline-flex"
+                animate={reduce ? undefined : { y: [0, 3, 0] }}
+                transition={{ duration: 1.6, ease: "easeInOut", repeat: Infinity, repeatDelay: 0.6 }}
+              >
+                <ArrowDown className="size-4" aria-hidden />
+              </motion.span>
             </Button>
             <Button size="lg" variant="secondary" onClick={() => openJoin("both")}>
               Join early access
             </Button>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.8 }}
-            className="mt-10"
-          >
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-3">For everyone who needs or offers something</p>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {who.map((w) => (
-                <li key={w} className="rounded-full border border-line bg-paper px-2.5 py-1 text-[12px] text-ink-2">
-                  {w}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
+          <WhoChips reduce={reduce} />
+        </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.3 }}>
-          <MatchDemo />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease, delay: 0.3 }}
+          style={reduce ? undefined : { y: demoY }}
+        >
+          <motion.div
+            onPointerMove={onTilt}
+            onPointerLeave={endTilt}
+            style={reduce ? undefined : { rotateX, rotateY, transformPerspective: 1400 }}
+            className="relative"
+          >
+            {/* A slow, turning glow behind the card */}
+            <div aria-hidden className="pointer-events-none absolute -inset-4 top-8 overflow-hidden rounded-[36px] opacity-50 blur-2xl">
+              <motion.div
+                className="absolute inset-[-60%] bg-[conic-gradient(from_0deg,var(--color-need),transparent_30%,var(--color-accent),transparent_70%,var(--color-need))]"
+                animate={reduce ? undefined : { rotate: 360 }}
+                transition={{ duration: 14, ease: "linear", repeat: Infinity }}
+              />
+            </div>
+            <div className="relative">
+              <MatchDemo />
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
+  );
+}
+
+/** A hand-drawn stroke that draws itself under a word once the headline is in. */
+function Underline({ children, tone, delay }: { children: React.ReactNode; tone: "need" | "offer"; delay: number }) {
+  return (
+    <span className="relative inline-block">
+      {children}
+      <svg aria-hidden viewBox="0 0 200 16" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-[0.14em] left-0 h-[0.22em] w-full overflow-visible">
+        <motion.path
+          d="M3 11 C 45 4, 95 3, 140 7 S 190 9, 197 5"
+          fill="none"
+          stroke={tone === "need" ? "var(--color-need)" : "var(--color-accent)"}
+          strokeWidth={5}
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 1 }}
+          transition={{ pathLength: { duration: 0.8, ease, delay }, opacity: { duration: 0.01, delay } }}
+        />
+      </svg>
+    </span>
+  );
+}
+
+/** Who Nexora is for: the chips pop in, then a highlight moves from one to the next. */
+function WhoChips({ reduce }: { reduce: boolean }) {
+  const [lit, setLit] = useState(-1);
+  useEffect(() => {
+    if (reduce) return;
+    let id = 0;
+    const start = window.setTimeout(() => {
+      setLit(0);
+      id = window.setInterval(() => setLit((i) => (i + 1) % who.length), 1500);
+    }, 2200);
+    return () => {
+      clearTimeout(start);
+      clearInterval(id);
+    };
+  }, [reduce]);
+
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.75 }} className="mt-10">
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-3">For everyone who needs or offers something</p>
+      <ul className="mt-3 flex flex-wrap gap-1.5">
+        {who.map((w, i) => (
+          <motion.li
+            key={w}
+            initial={{ opacity: 0, scale: 0.85, y: 6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.45, ease, delay: 0.85 + i * 0.06 }}
+            className={cn(
+              "rounded-full border px-2.5 py-1 text-[12px] transition-colors duration-500",
+              lit === i ? "border-accent/40 bg-accent-soft text-accent-strong" : "border-line bg-paper text-ink-2",
+            )}
+          >
+            {w}
+          </motion.li>
+        ))}
+      </ul>
+    </motion.div>
   );
 }
 
@@ -139,7 +254,7 @@ function MatchDemo() {
             Illustrative preview
           </span>
         </div>
-        <div className="relative h-[452px]" aria-live="polite">
+        <div className="relative h-[488px]" aria-live="polite">
           <AnimatePresence mode="wait">
             <Scenario
               key={index}
@@ -261,7 +376,7 @@ function Scenario({ index, reduce, paused, onDone }: { index: number; reduce: bo
         {phase === 1 && (
           <>
             <Search className="size-3.5 text-ink-3" aria-hidden />
-            Finding people who offer this nearby…
+            Finding who offers this…
             <span className="relative ml-1 h-1 w-16 overflow-hidden rounded-full bg-line">
               <motion.span
                 className="absolute inset-y-0 w-6 rounded-full bg-accent"

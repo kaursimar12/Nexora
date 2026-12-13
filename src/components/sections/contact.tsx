@@ -71,7 +71,7 @@ export function Contact() {
                 Want to be part of it? <DrawnAccent className="text-accent">Let&apos;s talk.</DrawnAccent>
               </WordReveal>
             }
-            text="That's Nexora: share what you have and what you need, and the right people nearby find each other. Have a question, want early access or want to partner with us? Write to us and the team will get back to you."
+            text="Whether you're launching a brand, running a factory or looking for your next office, Nexora is for you. Have a question, want early access or want to partner with us? Write to us and the team will get back to you."
           />
           <ul className="mt-10 space-y-3">
             {contactTopics.map((t, i) => {

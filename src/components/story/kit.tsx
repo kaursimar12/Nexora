@@ -62,7 +62,16 @@ export function useTyped(text: string, delay: number, perChar = 45) {
  * scrolls on normally. Scrolling up is never held. The story only moves
  * forward and starts over only on a page reload. `skip` jumps to the end.
  */
-export function useStepLock(ref: RefObject<HTMLElement | null>, count: number, setStep: (n: number) => void) {
+/**
+ * `hold` (ms, optional): how long each step's animation takes. While it plays, further scrolling
+ * is held but ignored, so a fast scroll still shows every step in full, one after another.
+ */
+export function useStepLock(
+  ref: RefObject<HTMLElement | null>,
+  count: number,
+  setStep: (n: number) => void,
+  hold = 0,
+) {
   const skipRef = useRef<() => void>(() => {});
   useEffect(() => {
     const el = ref.current;
@@ -121,6 +130,7 @@ export function useStepLock(ref: RefObject<HTMLElement | null>, count: number, s
           gliding = 0;
           inside = true;
           consumed = true; // the gesture that brought the story in only shows the first step
+          arrived();
           lastInput = performance.now();
           align();
         }
@@ -131,7 +141,11 @@ export function useStepLock(ref: RefObject<HTMLElement | null>, count: number, s
       if (step >= last) return;
       step += 1;
       setStep(step);
-      busyUntil = performance.now() + (reduce ? 300 : step === last ? 1600 : 1100);
+      busyUntil = performance.now() + (reduce ? 300 : Math.max(hold, step === last ? 1600 : 1100));
+    };
+    /** Arriving plays the first step; with a hold, let it finish before the next one. */
+    const arrived = () => {
+      if (hold && !reduce && step === 0) busyUntil = Math.max(busyUntil, performance.now() + hold);
     };
     skipRef.current = () => {
       step = last;
@@ -170,6 +184,7 @@ export function useStepLock(ref: RefObject<HTMLElement | null>, count: number, s
       inside = true;
       if (arriving) {
         consumed = true; // arriving shows the first step; the next gesture moves on
+        arrived();
         return;
       }
       if (consumed || now < busyUntil) return;
@@ -205,6 +220,7 @@ export function useStepLock(ref: RefObject<HTMLElement | null>, count: number, s
       inside = true;
       if (arriving) {
         swiped = true;
+        arrived();
         return;
       }
       if (!swiped && dy > 30 && performance.now() >= busyUntil) {
@@ -237,7 +253,7 @@ export function useStepLock(ref: RefObject<HTMLElement | null>, count: number, s
       window.removeEventListener("scroll", onScroll);
       if (gliding) cancelAnimationFrame(gliding);
     };
-  }, [ref, count, setStep]);
+  }, [ref, count, setStep, hold]);
   return () => skipRef.current();
 }
 

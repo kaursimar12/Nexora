@@ -297,7 +297,7 @@ export function SceneNexora() {
           <div className="mt-4 grid grid-cols-2 gap-3">
             <Appear show={p >= 2}>
               <div className="h-full rounded-2xl border border-need/30 bg-need-soft p-3.5">
-                <span className="grid size-9 place-items-center rounded-xl bg-need text-white">
+                <span className="grid size-9 place-items-center rounded-xl bg-need text-on-accent">
                   <Search className="size-4.5" aria-hidden />
                 </span>
                 <p className="mt-2.5 text-[15px] font-semibold leading-tight">I need something</p>
@@ -313,7 +313,7 @@ export function SceneNexora() {
             </Appear>
             <Appear show={p >= 2} delay={0.12}>
               <div className="h-full rounded-2xl border border-accent/30 bg-accent-soft p-3.5">
-                <span className="grid size-9 place-items-center rounded-xl bg-accent text-white">
+                <span className="grid size-9 place-items-center rounded-xl bg-accent text-on-accent">
                   <Sparkles className="size-4.5" aria-hidden />
                 </span>
                 <p className="mt-2.5 text-[15px] font-semibold leading-tight">I have something to offer</p>
@@ -424,7 +424,7 @@ export function SceneSearch() {
                           </p>
                         </div>
                         {best && p >= 3 && (
-                          <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-[11px] font-medium text-white">View</span>
+                          <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-[11px] font-medium text-paper">View</span>
                         )}
                         {best && <Tap show={p >= 3} className="right-5 top-4" />}
                       </motion.li>
@@ -513,7 +513,7 @@ export function SceneProfile() {
     <AppWindow className="h-full" right={<AanyaChip />}>
       <CompanyProfile p={p} />
       <Appear show={p >= 3} className="absolute inset-x-4 bottom-4">
-        <span className="flex w-full items-center justify-center gap-1.5 rounded-full bg-ink py-2.5 text-[13px] font-medium text-white">
+        <span className="flex w-full items-center justify-center gap-1.5 rounded-full bg-ink py-2.5 text-[13px] font-medium text-paper">
           Send an enquiry <Send className="size-3.5" aria-hidden />
         </span>
       </Appear>
@@ -547,8 +547,8 @@ export function SceneEnquiry() {
           <motion.span
             layout
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium text-white transition-colors duration-300",
-              sent ? "bg-emerald-600" : "bg-ink",
+              "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300",
+              sent ? "bg-emerald-600 text-white" : "bg-ink text-paper",
             )}
           >
             {sent ? (
@@ -606,7 +606,7 @@ function Bubble({ show, mine, children }: { show: boolean; mine: boolean; childr
           transition={{ duration: 0.4, ease }}
           className={cn(
             "max-w-[90%] rounded-2xl px-3 py-2 text-[11px] leading-snug",
-            mine ? "self-end rounded-br-md bg-ink text-white" : "self-start rounded-bl-md border border-line bg-paper text-ink",
+            mine ? "self-end rounded-br-md bg-ink text-paper" : "self-start rounded-bl-md border border-line bg-paper text-ink",
           )}
         >
           {children}
@@ -662,7 +662,7 @@ export function SceneReply() {
               {[0, 1, 2].map((i) => (
                 <motion.span
                   key={i}
-                  className="size-1.5 rounded-full bg-white"
+                  className="size-1.5 rounded-full bg-paper"
                   animate={{ opacity: [0.3, 1, 0.3] }}
                   transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
                 />
@@ -697,7 +697,7 @@ export function SceneReply() {
           />
         )}
       </svg>
-      <span className="absolute left-1/2 top-[1px] grid size-8 -translate-x-1/2 place-items-center rounded-full bg-ink text-white shadow-card">
+      <span className="absolute left-1/2 top-[1px] grid size-8 -translate-x-1/2 place-items-center rounded-full bg-ink text-paper shadow-card">
         <LogoMark className="h-3 w-5" />
       </span>
 
@@ -707,7 +707,7 @@ export function SceneReply() {
             initial={{ opacity: 0, y: 14, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 200, damping: 20 }}
-            className="absolute inset-x-6 bottom-0 flex items-center gap-3 rounded-2xl bg-ink px-3.5 py-3 text-white shadow-lift"
+            className="absolute inset-x-6 bottom-0 flex items-center gap-3 rounded-2xl bg-ink px-3.5 py-3 text-paper shadow-lift"
           >
             <span className="flex -space-x-2.5">
               <Avatar person={aanya} size={32} className="ring-ink" />

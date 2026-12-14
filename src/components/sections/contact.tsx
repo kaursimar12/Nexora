@@ -85,7 +85,7 @@ export function Contact() {
                   transition={{ duration: 0.6, ease, delay: 0.1 + i * 0.08 }}
                   className="group flex items-start gap-3"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-paper text-accent transition-[transform,background-color,color,border-color] duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-paper text-accent transition-[transform,background-color,color,border-color] duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
                     <Icon className="size-4" aria-hidden />
                   </span>
                   <span>

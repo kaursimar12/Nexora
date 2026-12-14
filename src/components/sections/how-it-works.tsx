@@ -319,7 +319,7 @@ function Scrim() {
   return (
     <>
       <div className="absolute inset-0 bg-canvas/[0.86] lg:hidden" />
-      <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-canvas)_0%,rgb(245_243_238/0.9)_45%,rgb(245_243_238/0.6)_100%)] lg:block" />
+      <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-canvas)_0%,color-mix(in_srgb,var(--color-canvas)_90%,transparent)_45%,color-mix(in_srgb,var(--color-canvas)_60%,transparent)_100%)] lg:block" />
     </>
   );
 }

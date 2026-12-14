@@ -78,10 +78,10 @@ export function Hero() {
 
           <h1 className="mt-6 text-[clamp(2.6rem,5vw,4.4rem)] font-medium leading-[1] tracking-[-0.045em]">
             <WordReveal trigger="mount" delay={0.1} stagger={0.07} className="block">
-              Everyone <Underline tone="need" delay={1.05}>needs</Underline> something.
+              Where people find <Underline tone="need" delay={1.05}>services</Underline>,
             </WordReveal>
             <WordReveal trigger="mount" delay={0.35} stagger={0.07} className="block text-accent">
-              Someone out there <Underline tone="offer" delay={1.35}>offers</Underline> it.
+              and services find <Underline tone="offer" delay={1.35}>people</Underline>.
             </WordReveal>
           </h1>
 
@@ -235,7 +235,7 @@ function MatchDemo() {
             onClick={() => setIndex(i)}
             className={cn(
               "relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent",
-              i === index ? "text-white" : "text-ink-2 hover:text-ink",
+              i === index ? "text-paper" : "text-ink-2 hover:text-ink",
             )}
           >
             {i === index && <motion.span layoutId="demo-tab" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
@@ -246,7 +246,7 @@ function MatchDemo() {
 
       <div className="overflow-hidden rounded-3xl border border-line bg-paper shadow-lift">
         <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-          <span className="grid size-6 place-items-center rounded-full bg-ink text-white">
+          <span className="grid size-6 place-items-center rounded-full bg-ink text-paper">
             <LogoMark className="h-2.5 w-4" />
           </span>
           <span className="text-sm font-medium">Nexora</span>
@@ -359,7 +359,7 @@ function Scenario({ index, reduce, paused, onDone }: { index: number; reduce: bo
             <p className="truncate text-[14px] font-medium leading-tight">{seeker.name}</p>
             <p className="text-[11.5px] text-ink-3">{seeker.kind}</p>
           </div>
-          <span className="rounded-full bg-need px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-white">Requirement</span>
+          <span className="rounded-full bg-need px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-on-accent">Requirement</span>
         </div>
         <p className="mt-3 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-need">Looking for</p>
         <p className="mt-0.5 min-h-[1.5rem] text-[16px] font-medium leading-snug tracking-tight">
@@ -429,8 +429,8 @@ function Scenario({ index, reduce, paused, onDone }: { index: number; reduce: bo
                 {i === 0 && phase >= 3 && (
                   <span
                     className={cn(
-                      "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-medium text-white transition-colors duration-300",
-                      phase === 4 ? "bg-emerald-600" : "bg-ink",
+                      "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors duration-300",
+                      phase === 4 ? "bg-emerald-600 text-white" : "bg-ink text-paper",
                     )}
                   >
                     {phase === 4 ? (
@@ -453,7 +453,7 @@ function Scenario({ index, reduce, paused, onDone }: { index: number; reduce: bo
           initial={{ opacity: 0, y: reduce ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease, delay: 0.15 }}
-          className="mt-4 flex items-center gap-3 rounded-2xl bg-ink px-3.5 py-3 text-white"
+          className="mt-4 flex items-center gap-3 rounded-2xl bg-ink px-3.5 py-3 text-paper"
         >
           <span className="flex -space-x-2">
             <Mark item={seeker} size={28} className="ring-2 ring-ink" />

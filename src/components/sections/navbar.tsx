@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
+import { VersionSwitcher } from "@/components/ui/version-switcher";
 import { useJoin } from "@/components/join/join-provider";
 import { cn, ease } from "@/lib/utils";
 
@@ -61,6 +62,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <VersionSwitcher />
           <div className="hidden sm:block">
             <Button variant="primary" onClick={() => openJoin("both")}>
               Join early access

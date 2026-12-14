@@ -22,6 +22,9 @@
   /* "Needs" — the counterpart to the accent's "offers" */
   --color-need: #3552c8;
   --color-need-soft: #e4e9fb;
+  --color-sand: #efe6d6;
+  /* Text on top of an accent or need fill */
+  --color-on-accent: #ffffff;
 
   --shadow-card:
     0 1px 1px rgb(22 21 26 / 0.04), 0 2px 4px -1px rgb(22 21 26 / 0.04),
@@ -144,3 +147,300 @@ body {
     cursor: not-allowed;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Site versions: same website, different look (see src/lib/versions) */
+/* ------------------------------------------------------------------ */
+
+/* V2 · Indigo: the modern SaaS look. A deep indigo-to-violet hero with white text,
+   light lavender sections, white cards, violet buttons and a pink / cyan glow. */
+[data-version="2"] {
+  --color-paper: #ffffff;
+  --color-canvas: #f5f3ff;
+  --color-ink: #1e1b4b;
+  --color-ink-2: #4c4775;
+  --color-ink-3: #6e6a93;
+  --color-line: rgb(91 33 182 / 0.13);
+  --color-accent: #db2777;
+  --color-accent-strong: #be185d;
+  --color-accent-soft: #fce7f3;
+  --color-need: #6d28d9;
+  --color-need-soft: #ede9fe;
+  --color-sand: #cffafe;
+  --color-on-accent: #ffffff;
+
+  --shadow-card:
+    0 1px 1px rgb(49 46 129 / 0.05), 0 2px 4px -1px rgb(49 46 129 / 0.06),
+    0 14px 32px -14px rgb(76 29 149 / 0.22);
+  --shadow-lift:
+    0 1px 1px rgb(49 46 129 / 0.06), 0 10px 20px -6px rgb(76 29 149 / 0.12),
+    0 32px 60px -24px rgb(76 29 149 / 0.35);
+  --shadow-glow: 0 0 0 1px rgb(124 58 237 / 0.45), 0 12px 40px -12px rgb(124 58 237 / 0.55);
+}
+[data-version="2"] body {
+  background: #f5f3ff;
+}
+
+/* Hero: deep indigo into violet, light text, pink and cyan glows */
+[data-version="2"] #top {
+  --color-canvas: #1e1b4b;
+  --color-paper: #1e1b4b;
+  --color-ink: #ffffff;
+  --color-ink-2: #d6d2f7;
+  --color-ink-3: #aca6e0;
+  --color-line: rgb(255 255 255 / 0.16);
+  --color-accent: #f472b6;
+  --color-accent-strong: #f9a8d4;
+  --color-accent-soft: rgb(244 114 182 / 0.18);
+  --color-need: #67e8f9;
+  --color-need-soft: rgb(103 232 249 / 0.16);
+  background:
+    radial-gradient(40rem 28rem at 85% 15%, rgb(236 72 153 / 0.28), transparent 70%),
+    radial-gradient(36rem 26rem at 10% 90%, rgb(34 211 238 / 0.22), transparent 70%),
+    linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #6d28d9 100%);
+}
+/* The navbar is see-through over the hero until you scroll: light text there too */
+[data-version="2"] nav.bg-transparent {
+  --color-ink: #ffffff;
+  --color-ink-2: #d6d2f7;
+  --color-paper: #1e1b4b;
+  --color-line: rgb(255 255 255 / 0.16);
+}
+[data-version="2"] #contact {
+  background:
+    radial-gradient(40rem 26rem at 90% 30%, rgb(124 58 237 / 0.14), transparent 70%),
+    radial-gradient(30rem 22rem at 5% 85%, rgb(236 72 153 / 0.1), transparent 70%),
+    var(--color-canvas);
+}
+
+/* Cards stay white with indigo text, even inside the dark hero */
+[data-version="2"] :is(.bg-paper, .bg-paper\/95, .bg-paper\/80, .bg-paper\/70) {
+  --color-paper: #ffffff;
+  --color-canvas: #f5f3ff;
+  --color-ink: #1e1b4b;
+  --color-ink-2: #4c4775;
+  --color-ink-3: #6e6a93;
+  --color-line: rgb(91 33 182 / 0.13);
+  --color-accent: #db2777;
+  --color-accent-strong: #be185d;
+  --color-accent-soft: #fce7f3;
+  --color-need: #6d28d9;
+  --color-need-soft: #ede9fe;
+  --color-sand: #cffafe;
+  --color-on-accent: #ffffff;
+}
+@layer base {
+  [data-version="2"] #top,
+  [data-version="2"] nav.bg-transparent,
+  [data-version="2"] :is(.bg-paper, .bg-paper\/95, .bg-paper\/80, .bg-paper\/70) {
+    color: var(--color-ink);
+  }
+}
+
+/* Violet primary buttons */
+[data-version="2"] .btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #ffffff;
+  box-shadow: 0 8px 24px -10px rgb(124 58 237 / 0.7);
+}
+[data-version="2"] .btn-primary:hover {
+  background: linear-gradient(135deg, #6d28d9, #5b21b6);
+}
+
+/* Tailwind bakes the glow colour into .shadow-glow, so tint it per version here */
+[data-version="2"] .shadow-glow {
+  --tw-shadow-color: rgb(124 58 237 / 0.5);
+}
+
+[data-version="2"] .bg-dots {
+  background-image: radial-gradient(rgb(76 29 149 / 0.1) 1px, transparent 1px);
+}
+
+/* While switching, colours cross-fade instead of jumping */
+html.version-switching,
+html.version-switching body,
+html.version-switching *,
+html.version-switching *::before,
+html.version-switching *::after {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease,
+    box-shadow 0.5s ease !important;
+}
+
+/* V3 · Dark: black and grey, with dark orange as the one accent. Paper is the raised
+   grey surface, ink the light text. */
+[data-version="3"] {
+  color-scheme: dark;
+  --color-canvas: #0a0a0a;
+  --color-paper: #262626;
+  --color-ink: #ededed;
+  --color-ink-2: #a3a3a3;
+  --color-ink-3: #737373;
+  --color-line: #3d3d3d;
+  --color-accent: #ea580c;
+  --color-accent-strong: #fb923c;
+  --color-accent-soft: #3a1e10;
+  --color-need: #9ca3af;
+  --color-need-soft: #333333;
+  --color-sand: #2e2e2e;
+  --color-on-accent: #ffffff;
+
+  --shadow-card:
+    0 1px 0 rgb(255 255 255 / 0.04) inset, 0 2px 4px -1px rgb(0 0 0 / 0.5),
+    0 14px 32px -14px rgb(0 0 0 / 0.8);
+  --shadow-lift:
+    0 1px 0 rgb(255 255 255 / 0.05) inset, 0 10px 20px -6px rgb(0 0 0 / 0.6),
+    0 32px 60px -24px rgb(0 0 0 / 0.9);
+  --shadow-glow: 0 0 0 1px rgb(234 88 12 / 0.5), 0 12px 40px -12px rgb(234 88 12 / 0.45);
+}
+
+[data-version="3"] body {
+  background:
+    radial-gradient(900px 600px at 90% -10%, rgb(234 88 12 / 0.07), transparent 70%),
+    var(--color-canvas);
+  background-attachment: fixed;
+}
+
+/* Inside cards, the inset areas (phone screens, inputs, panels) are a grey, not page black */
+[data-version="3"] :is(.bg-paper, .bg-paper\/95, .bg-paper\/80, .bg-paper\/70) {
+  --color-canvas: #1e1e1e;
+}
+
+[data-version="3"] .shadow-glow {
+  --tw-shadow-color: rgb(234 88 12 / 0.45);
+}
+
+[data-version="3"] .bg-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+}
+
+/* Photos sit a touch dimmer so they don't glare against the dark page */
+[data-version="3"] img {
+  filter: brightness(0.92);
+}
+
+[data-version="3"] ::selection {
+  color: #0a0a0a;
+}
+
+/* V4 · New story (/v4): white and very light lavender, deep navy for dark moments,
+   electric blue for "needs" and violet for "offers". */
+[data-version="4"] {
+  --color-canvas: #f4f6ff;
+  --color-paper: #ffffff;
+  --color-ink: #172033;
+  --color-ink-2: #4a5370;
+  --color-ink-3: #78809a;
+  --color-line: #e3e7f5;
+  --color-accent: #8057e8;
+  --color-accent-strong: #6a42d6;
+  --color-accent-soft: #efe9fd;
+  --color-need: #4169e1;
+  --color-need-soft: #e8eefc;
+  --color-sand: #eef1fb;
+  --color-on-accent: #ffffff;
+
+  --shadow-card:
+    0 1px 1px rgb(23 37 84 / 0.04), 0 2px 4px -1px rgb(23 37 84 / 0.05),
+    0 14px 32px -14px rgb(23 37 84 / 0.18);
+  --shadow-lift:
+    0 1px 1px rgb(23 37 84 / 0.05), 0 10px 20px -6px rgb(23 37 84 / 0.1),
+    0 32px 60px -24px rgb(23 37 84 / 0.3);
+}
+[data-version="4"] body {
+  background: #ffffff;
+}
+[data-version="4"] .btn-primary {
+  background: linear-gradient(135deg, #4169e1, #8057e8);
+  color: #ffffff;
+  box-shadow: 0 10px 28px -12px rgb(65 105 225 / 0.8);
+}
+[data-version="4"] .btn-primary:hover {
+  background: linear-gradient(135deg, #3657c9, #6a42d6);
+}
+[data-version="4"] .shadow-glow {
+  --tw-shadow-color: rgb(128 87 232 / 0.45);
+}
+
+/* V5 · New story, dark (/v5): the V4 page, night version. V4's components use fixed
+   colours, so each light colour they use is mapped to its dark counterpart here. */
+[data-version="5"] {
+  --color-canvas: #0d1220;
+  --color-paper: #141a2c;
+  --color-ink: #eef0f8;
+  --color-ink-2: #aab1c7;
+  --color-ink-3: #828ba6;
+  --color-line: #262e48;
+  --color-accent: #8f6dff;
+  --color-accent-strong: #b39cff;
+  --color-accent-soft: #241a47;
+  --color-need: #6f8fff;
+  --color-need-soft: #16224a;
+  --color-sand: #182036;
+  --color-on-accent: #ffffff;
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 14px 32px -14px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 32px 60px -24px rgb(0 0 0 / 0.75);
+  color-scheme: dark;
+}
+[data-version="5"] body { background: #0a0e1a; }
+[data-version="5"] .btn-primary { background: linear-gradient(135deg, #4169e1, #8057e8); color: #ffffff; box-shadow: 0 10px 28px -12px rgb(65 105 225 / 0.9); }
+[data-version="5"] .btn-primary:hover { background: linear-gradient(135deg, #4d75ee, #8d66f0); }
+[data-version="5"] .shadow-glow { --tw-shadow-color: rgb(128 87 232 / 0.55); }
+[data-version="5"] ::selection { background: #8057e8; color: #ffffff; }
+[data-version="5"] .text-\[\#172033\] { color: #eef0f8; }
+[data-version="5"] .text-\[\#4a5370\] { color: #aab1c7; }
+[data-version="5"] .text-\[\#78809a\] { color: #828ba6; }
+[data-version="5"] .text-\[\#9aa1b7\] { color: #6c7590; }
+[data-version="5"] .text-\[\#b3b9cc\] { color: #5d6680; }
+[data-version="5"] .text-\[\#172554\] { color: #c9d4ff; }
+[data-version="5"] .text-\[\#2a4fc4\] { color: #93abff; }
+[data-version="5"] .text-\[\#5b34c7\] { color: #bba4ff; }
+[data-version="5"] .text-\[\#4169E1\] { color: #7896ff; }
+[data-version="5"] .text-\[\#8057E8\] { color: #a98bff; }
+[data-version="5"] .hover\:text-\[\#172033\]:hover { color: #ffffff; }
+[data-version="5"] section.bg-white, [data-version="5"] footer.bg-white { background-color: #0a0e1a; }
+[data-version="5"] section.bg-\[\#f4f6ff\] { background-color: #0d1220; }
+[data-version="5"] .bg-white { background-color: #141a2c; }
+[data-version="5"] .bg-\[\#f4f6ff\] { background-color: #0d1220; }
+[data-version="5"] .bg-\[\#fafbff\] { background-color: #182036; }
+[data-version="5"] .bg-\[\#f9faff\] { background-color: #182036; }
+[data-version="5"] .bg-\[\#f6f8ff\] { background-color: #182036; }
+[data-version="5"] .bg-\[\#faf8ff\] { background-color: #182036; }
+[data-version="5"] .bg-\[\#eef1f8\] { background-color: #1f2740; }
+[data-version="5"] .bg-\[\#e3e7f5\] { background-color: #262e48; }
+[data-version="5"] .bg-\[\#cfd5ea\] { background-color: #39425f; }
+[data-version="5"] .bg-\[\#e8eefc\] { background-color: rgb(65 105 225 / 0.18); }
+[data-version="5"] .bg-\[\#efe9fd\] { background-color: rgb(128 87 232 / 0.2); }
+[data-version="5"] .bg-\[\#172554\] { background-color: #121a3a; }
+[data-version="5"] .bg-\[\#172033\] { background-color: #e6e9f5; }
+[data-version="5"] .bg-white\/90 { background-color: rgb(20 26 44 / 0.88); }
+[data-version="5"] .bg-white\/45 { background-color: rgb(10 14 26 / 0.5); }
+[data-version="5"] .hover\:bg-\[\#172554\]\/5:hover { background-color: rgb(255 255 255 / 0.06); }
+[data-version="5"] .hover\:bg-\[\#f4f6ff\]:hover { background-color: #182036; }
+[data-version="5"] .hover\:bg-\[\#f9faff\]:hover { background-color: #1c2540; }
+[data-version="5"] .border-\[\#e3e7f5\] { border-color: #262e48; }
+[data-version="5"] .border-\[\#eef1f8\] { border-color: #1f2740; }
+[data-version="5"] .border-\[\#cfd5ea\] { border-color: #39425f; }
+[data-version="5"] .border-white { border-color: #141a2c; }
+[data-version="5"] .border-\[\#d9e3fb\] { border-color: rgb(65 105 225 / 0.3); }
+[data-version="5"] .border-\[\#d6e0fb\] { border-color: rgb(65 105 225 / 0.3); }
+[data-version="5"] .border-\[\#dce5fb\] { border-color: rgb(65 105 225 / 0.3); }
+[data-version="5"] .border-\[\#e4dbfb\] { border-color: rgb(128 87 232 / 0.32); }
+[data-version="5"] .border-\[\#e3d9fb\] { border-color: rgb(128 87 232 / 0.32); }
+[data-version="5"] .border-\[\#e6ddfb\] { border-color: rgb(128 87 232 / 0.32); }
+[data-version="5"] .divide-\[\#eef1f8\] > :not(:last-child) { border-color: #1f2740; }
+[data-version="5"] .ring-\[\#eef1f8\] { --tw-ring-color: #1f2740; }
+[data-version="5"] .from-\[\#eaf0ff\] { --tw-gradient-from: #121b38; }
+[data-version="5"] .from-\[\#f1ebff\] { --tw-gradient-from: #1a1536; }
+[data-version="5"] .from-\[\#efe9fd\] { --tw-gradient-from: #1d1640; }
+[data-version="5"] .from-\[\#e8eefc\] { --tw-gradient-from: #14204a; }
+[data-version="5"] .via-\[\#f3f6ff\] { --tw-gradient-via: #10172c; }
+[data-version="5"] .via-\[\#f7f3ff\] { --tw-gradient-via: #13142b; }
+[data-version="5"] .via-\[\#f4f6ff\] { --tw-gradient-via: #0d1220; }
+[data-version="5"] .to-white { --tw-gradient-to: #0f1526; }
+[data-version="5"] .to-\[\#efe9fd\] { --tw-gradient-to: #1d1640; }
+[data-version="5"] .to-\[\#e8eefc\] { --tw-gradient-to: #14204a; }

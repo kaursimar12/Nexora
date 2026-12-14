@@ -21,7 +21,7 @@ type Side = "offer" | "need";
 const TILES: Array<{ id: EntityId; label: string; photo?: string; pos?: string; tone?: string; span?: string }> = [
   { id: "aanya", label: "Entrepreneurs", photo: "/scenes/aanya-serum.jpg", pos: "50% 50%", span: "sm:col-span-2 lg:row-span-2" },
   { id: "sarvam", label: "Manufacturers", photo: "/scenes/kabir-floor.jpg", pos: "45% 30%" },
-  { id: "kaya", label: "Design studios", tone: "bg-[#efe6d6]" },
+  { id: "kaya", label: "Design studios", tone: "bg-sand" },
   { id: "sheesham", label: "Makers", photo: "/scenes/use-carpenter.jpg", pos: "50% 30%" },
   { id: "ritu", label: "Event organisers", photo: "/scenes/use-conference.jpg" },
   { id: "rajesh", label: "Property owners", photo: "/scenes/use-office.jpg", span: "sm:col-span-2" },
@@ -95,7 +95,7 @@ export function Explore() {
                 onClick={() => choose(s)}
                 className={cn(
                   "relative rounded-full px-4 py-2 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent sm:px-5",
-                  side === s ? "text-white" : "text-ink-2 hover:text-ink",
+                  side === s ? "text-on-accent" : "text-ink-2 hover:text-ink",
                 )}
               >
                 {side === s && (
@@ -211,7 +211,7 @@ function Tile({
         // Toned tiles: a soft light that floats around behind the text
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -right-10 -top-10 size-48 rounded-full bg-white/70 blur-3xl"
+          className="pointer-events-none absolute -right-10 -top-10 size-48 rounded-full bg-paper/70 blur-3xl"
           animate={reduce ? undefined : { x: [0, -60, -10, 0], y: [0, 50, 90, 0] }}
           transition={{ duration: 14, ease: "easeInOut", repeat: Infinity, delay: index * 0.4 }}
         />

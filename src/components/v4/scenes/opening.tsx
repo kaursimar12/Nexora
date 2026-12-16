@@ -11,21 +11,22 @@ import { Chip, Words } from "../ui";
 const HOLD = 2000;
 /** Phones: smaller chips on the photo, so each stays on one line. */
 const CHIP_SM = "max-sm:gap-1 max-sm:px-2.5 max-sm:py-1 max-sm:text-[11px]";
-const WIPE = 1.1;
-/** A curtain: the picture stays put while the frame over it opens from 0% to 100%. */
-const shut = "inset(0 100% 0 0)";
-const open = "inset(0 0% 0 0)";
+/** A soft dissolve: the next photo fades in over the last one while settling from a slight zoom and blur. */
+const FADE = 1.1;
+const SOFT = [0.22, 1, 0.36, 1] as const;
+const shown = { opacity: 1, scale: 1, filter: "blur(0px)" };
+const waiting = { opacity: 0, scale: 1.08, filter: "blur(12px)" };
 
 export function Opening() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const reduce = useReducedMotion();
-  // The frame on show, the one it is opening over, and whether the film has moved yet.
-  const [{ i, prev, moved }, setFrame] = useState({ i: 0, prev: 0, moved: false });
+  // The frame on show, and the one it is fading in over.
+  const [{ i, prev }, setFrame] = useState({ i: 0, prev: 0 });
   const setI = (next: number | ((n: number) => number)) =>
     setFrame((f) => {
       const n = typeof next === "function" ? next(f.i) : next;
-      return n === f.i ? f : { i: n, prev: f.i, moved: true };
+      return n === f.i ? f : { i: n, prev: f.i };
     });
   const [paused, setPaused] = useState(false);
 
@@ -105,12 +106,12 @@ export function Opening() {
         >
           <motion.div
             className="relative aspect-[6/5] overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#172554] shadow-[0_40px_80px_-30px_rgb(23_37_84/0.45)] sm:aspect-[16/11] lg:aspect-[16/12]"
-            initial={{ clipPath: reduce ? open : shut }}
-            animate={{ clipPath: open }}
-            transition={{ duration: WIPE, ease: [0.77, 0, 0.18, 1], delay: 0.2 }}
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1.1, ease: SOFT, delay: 0.2 }}
           >
             {/* Every frame is loaded and stacked from the start, so a photo is always ready
-                before its curtain opens. The current frame opens on top of the one before it. */}
+                before it fades in. The current frame dissolves in on top of the one before it. */}
             {FRAMES.map((x, n) => {
               const current = n === i;
               const under = n === prev && !current;
@@ -120,8 +121,9 @@ export function Opening() {
                   className="absolute inset-0"
                   style={{ zIndex: current ? 2 : under ? 1 : 0 }}
                   initial={false}
-                  animate={{ clipPath: current || under ? open : shut }}
-                  transition={current && !reduce ? { duration: WIPE, ease: [0.77, 0, 0.18, 1] } : { duration: 0 }}
+                  animate={current || under ? shown : waiting}
+                  // Only the arriving frame animates; the rest reset out of sight underneath.
+                  transition={current && !reduce ? { duration: FADE, ease: SOFT } : { duration: 0 }}
                   aria-hidden={!current}
                 >
                   <Image
@@ -138,18 +140,6 @@ export function Opening() {
                 </motion.div>
               );
             })}
-
-            {/* The curtain's leading edge */}
-            {!reduce && moved && (
-              <motion.span
-                key={`edge-${i}`}
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 z-[3] w-[3px] bg-gradient-to-b from-[#4169E1] via-white to-[#8057E8] shadow-[0_0_24px_4px_rgb(255_255_255/0.45)]"
-                initial={{ left: "0%", opacity: 1 }}
-                animate={{ left: "100%", opacity: [1, 1, 0] }}
-                transition={{ duration: WIPE, ease: [0.77, 0, 0.18, 1] }}
-              />
-            )}
 
             <div className="absolute inset-x-0 bottom-0 z-[4] p-4 sm:p-7">
               <AnimatePresence mode="wait">
@@ -174,9 +164,9 @@ export function Opening() {
             {FRAMES.map((x, n) => (
               <motion.button
                 key={x.photo + n}
-                initial={{ clipPath: reduce ? open : shut }}
-                animate={{ clipPath: open }}
-                transition={{ duration: 0.7, ease: [0.77, 0, 0.18, 1], delay: 0.9 + n * 0.07 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: SOFT, delay: 0.8 + n * 0.06 }}
                 type="button"
                 role="tab"
                 aria-selected={n === i}

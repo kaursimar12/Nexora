@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { versionBootScript } from "@/lib/versions";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,9 +20,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Nexora — Where people find services, and services find people",
+  title: "Nexora — Find what you need. Get found for what you offer.",
   description:
-    "Show what you offer. Discover what you need. Connect with the people who can help you move forward.",
+    "Nexora is one place to discover what you need, showcase what you offer and connect with the people and businesses who can help.",
 };
 
 export const viewport: Viewport = {
@@ -34,14 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
     >
-      <head>
-        {/* Applies the visitor's saved site version before the first paint */}
-        <script dangerouslySetInnerHTML={{ __html: versionBootScript }} />
-      </head>
-      <body className="min-h-full bg-canvas font-sans text-ink">{children}</body>
+      <body className="min-h-full bg-white font-sans text-ink">{children}</body>
     </html>
   );
 }

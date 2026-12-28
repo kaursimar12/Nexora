@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { Search, Sparkles } from "lucide-react";
+import { BadgeCheck, Star } from "lucide-react";
 import { cn, ease } from "@/lib/utils";
 
 /** Words that rise into place one after another. */
@@ -27,33 +27,6 @@ export function Words({ text, delay = 0, inView = false }: { text: string; delay
           </motion.span>
         </span>
       ))}
-    </motion.span>
-  );
-}
-
-/** "Offers …" (violet) or "Looking for …" (blue). */
-export function Chip({ kind, text, delay = 0, light = false, className }: { kind: "offer" | "need"; text: string; delay?: number; light?: boolean; className?: string }) {
-  const offer = kind === "offer";
-  return (
-    <motion.span
-      initial={{ opacity: 0, y: 8, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.45, ease, delay }}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium",
-        light
-          ? offer
-            ? "bg-[#efe9fd] text-[#5b34c7]"
-            : "bg-[#e8eefc] text-[#2a4fc4]"
-          : offer
-            ? "bg-[#8057E8] text-white"
-            : "bg-[#4169E1] text-white",
-        className,
-      )}
-    >
-      {offer ? <Sparkles className="size-3.5" /> : <Search className="size-3.5" />}
-      <span className="opacity-80">{offer ? "Offers" : "Looking for"}</span>
-      <span>{text}</span>
     </motion.span>
   );
 }
@@ -123,5 +96,22 @@ export function Rise({ children, delay = 0, className, y = 20 }: { children: Rea
     >
       {children}
     </motion.div>
+  );
+}
+
+export function Verified() {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[11.5px] font-semibold text-emerald-700">
+      <BadgeCheck className="size-3.5" /> Verified
+    </span>
+  );
+}
+
+export function Rating({ value, count }: { value: string; count?: number }) {
+  return (
+    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#172033]">
+      <Star className="size-3.5 fill-amber-400 text-amber-400" /> {value}
+      {count !== undefined && <span className="font-normal text-[#78809a]">({count} reviews)</span>}
+    </span>
   );
 }

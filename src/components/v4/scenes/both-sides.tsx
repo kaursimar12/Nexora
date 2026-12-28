@@ -11,12 +11,12 @@ import { Face, PreviewNote, SceneLabel, Words } from "../ui";
 
 type Mode = "offer" | "need";
 
-/** 1 what Arjun offers → 2 what he's looking for → 3 his week, both ways. Clicking the switch also works. */
+/** 1 Arjun as a buyer → 2 the same profile turns provider → 3 his week, both ways. Clicking the switch also works. */
 export function BothSides() {
   const { ref, step, seen, skip } = usePinned(3);
   // The switch follows the scroll, but a click can flip it too.
   const [picked, setPicked] = useState<{ at: number; mode: Mode } | null>(null);
-  const mode: Mode = picked && picked.at === step ? picked.mode : step === 1 ? "need" : "offer";
+  const mode: Mode = picked && picked.at === step ? picked.mode : step === 0 ? "need" : "offer";
   const choose = (m: Mode) => setPicked({ at: step, mode: m });
   const week = step >= 2;
 
@@ -24,8 +24,8 @@ export function BothSides() {
     <PinScene id="both" pinRef={ref} count={3} step={step} skip={skip} className="bg-[#f4f6ff]">
       <div className="mx-auto grid w-full max-w-[1440px] min-h-0 flex-1 content-center items-center gap-6 px-5 pt-20 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pt-16">
         <div>
-          <SceneLabel n={6}>Both sides</SceneLabel>
-          <h2 className="mt-4 text-[clamp(1.38rem,3.6vw,3.2rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
+          <SceneLabel n={5}>Both sides</SceneLabel>
+          <h2 className="mt-4 font-serif text-[clamp(1.45rem,4.2vw,3.8rem)] leading-[1.04]">
             <Words inView text="Today you need something." />{" "}
             <span className="bg-gradient-to-r from-[#4169E1] to-[#8057E8] bg-clip-text text-transparent">
               <Words inView delay={0.3} text="Tomorrow, someone may need what you offer." />
@@ -35,7 +35,7 @@ export function BothSides() {
             initial={{ opacity: 0, y: 10 }}
             animate={seen ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease, delay: 0.4 }}
-            className={cn("mt-4 max-w-lg text-[clamp(0.95rem,1.5vw,1.25rem)] leading-relaxed text-[#4a5370]", week && "max-lg:hidden")}
+            className={cn("mt-4 max-w-lg text-[clamp(0.95rem,1.5vw,1.25rem)] leading-relaxed text-[#4a5370] max-sm:hidden", week && "max-lg:hidden")}
           >
             On Nexora, you don&apos;t have to be just a buyer or just a provider. You can be both, from the same account.
           </motion.p>
@@ -49,7 +49,7 @@ export function BothSides() {
 
         <motion.div initial={{ opacity: 0, y: 30 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, ease, delay: 0.2 }} className={cn(week && "max-lg:hidden")}>
           <div className="overflow-hidden rounded-[28px] border border-[#e3e7f5] bg-white shadow-[0_40px_80px_-40px_rgb(23_37_84/0.45)]">
-            <div className="relative h-24 sm:h-32">
+            <div className="relative h-14 sm:h-32">
               <Image src="/v4/kitchen.jpg" alt="Food being plated in a restaurant kitchen" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               <PreviewNote className="absolute right-4 top-4" />
@@ -57,8 +57,23 @@ export function BothSides() {
             <div className="px-5 pb-6 sm:px-7">
               {/* Only the photo overlaps the cover; the name sits clear of it */}
               <div className="flex items-end gap-4">
-                <div className="-mt-9 shrink-0">
-                  <Face src={ARJUN.photo} size={72} className="border-4 border-white shadow" />
+                <div className="relative -mt-9 shrink-0">
+                  {/* The same person turns over from buyer to provider */}
+                  <motion.div animate={{ rotateY: mode === "offer" ? 360 : 0 }} transition={{ duration: 0.9, ease }}>
+                    <Face src={ARJUN.photo} size={72} className={cn("border-4 shadow transition-colors duration-500", mode === "offer" ? "border-[#8057E8]" : "border-[#4169E1]")} />
+                  </motion.div>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={mode}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.25 }}
+                      className={cn("absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-semibold text-white", mode === "offer" ? "bg-[#8057E8]" : "bg-[#4169E1]")}
+                    >
+                      {mode === "offer" ? "Provider" : "Buyer"}
+                    </motion.span>
+                  </AnimatePresence>
                 </div>
                 <div className="pb-1 pt-3">
                   <p className="text-[17px] sm:text-[19px] font-semibold leading-tight">{ARJUN.name}</p>
@@ -72,10 +87,20 @@ export function BothSides() {
               <div className="relative mt-6 grid grid-cols-2 rounded-full bg-[#f4f6ff] p-1" role="tablist" aria-label="Arjun on Nexora">
                 <motion.span
                   className={cn("absolute inset-y-1 w-[calc(50%-4px)] rounded-full", mode === "offer" ? "bg-[#8057E8]" : "bg-[#4169E1]")}
-                  animate={{ x: mode === "offer" ? "0%" : "100%" }}
+                  animate={{ x: mode === "need" ? "0%" : "100%" }}
                   transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   style={{ left: 4 }}
                 />
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === "need"}
+                  onClick={() => choose("need")}
+                  className={cn("relative flex h-10 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium transition-colors", mode === "need" ? "text-white" : "text-[#4a5370]")}
+                >
+                  <Search className="size-4" /> <span className="max-sm:hidden">What I&apos;m looking for</span>
+                  <span className="sm:hidden">Looking for</span>
+                </button>
                 <button
                   type="button"
                   role="tab"
@@ -85,18 +110,9 @@ export function BothSides() {
                 >
                   <Sparkles className="size-4" /> What I offer
                 </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === "need"}
-                  onClick={() => choose("need")}
-                  className={cn("relative flex h-10 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium transition-colors", mode === "need" ? "text-white" : "text-[#4a5370]")}
-                >
-                  <Search className="size-4" /> What I&apos;m looking for
-                </button>
               </div>
 
-              <div className="relative mt-4 min-h-[212px]">
+              <div className="relative mt-4 sm:min-h-[212px]">
                 <AnimatePresence mode="wait">
                   <motion.ul
                     key={mode}
@@ -112,7 +128,7 @@ export function BothSides() {
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35, delay: 0.05 + i * 0.07 }}
-                        className={cn("flex items-center justify-between gap-3 rounded-2xl border px-4 py-2.5", mode === "offer" ? "border-[#8057E8]/20 bg-[#faf8ff]" : "border-[#4169E1]/20 bg-[#f6f8ff]")}
+                        className={cn("flex items-center justify-between gap-3 rounded-2xl border px-4 py-2 sm:py-2.5", mode === "offer" ? "border-[#8057E8]/20 bg-[#faf8ff]" : "border-[#4169E1]/20 bg-[#f6f8ff]")}
                       >
                         <span className="flex items-center gap-3 text-[15px] font-medium text-[#172033]">
                           <span className={cn("grid size-7 place-items-center rounded-lg text-white", mode === "offer" ? "bg-[#8057E8]" : "bg-[#4169E1]")}>

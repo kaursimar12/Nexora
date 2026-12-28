@@ -1,5 +1,5 @@
-import { Landing } from "@/components/landing";
+import { V4Landing } from "@/components/v4/landing";
 
 export default function Home() {
-  return <Landing />;
+  return <V4Landing />;
 }

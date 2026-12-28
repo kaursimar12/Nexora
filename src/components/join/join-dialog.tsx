@@ -186,7 +186,7 @@ function DialogBody({ initialIntent, onClose }: Omit<JoinDialogProps, "open">) {
                       transition={{ duration: 0.3, ease }}
                       className="overflow-hidden"
                     >
-                      <Field label="What do you offer?" name="offering" placeholder="e.g. Piano lessons, wedding cakes, web design" required={false} />
+                      <Field label="What do you offer?" name="offering" placeholder="e.g. Food boxes, catering, equipment repair" required={false} />
                     </motion.div>
                   )}
                 </AnimatePresence>

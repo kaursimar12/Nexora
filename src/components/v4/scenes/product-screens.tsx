@@ -7,7 +7,7 @@ import { Bell, Box, Check, Clock, ImagePlus, MapPin, MousePointer2, Package, Sea
 import { LogoMark } from "@/components/ui/logo";
 import { cn, ease } from "@/lib/utils";
 import { ARJUN, ENQUIRY, NEHA, PROVIDERS, REPLY } from "../data";
-import { Face } from "../ui";
+import { Face, Rating, Verified } from "../ui";
 
 /** Types out `text` once, after `delay` ms. Shows it whole when motion is reduced. */
 function useTyped(text: string, speed = 28, delay = 300) {
@@ -171,7 +171,11 @@ function AResults({ open = false }: { open?: boolean }) {
               {p.photo ? <Image src={p.photo} alt="" fill sizes="96px" className="object-cover" /> : <Package className="size-5" />}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[15px] font-semibold text-[#172033]">{p.name}</span>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-semibold text-[#172033]">
+                {p.name}
+                {p.verified && <Verified />}
+                <Rating value={p.rating} />
+              </span>
               <span className="block truncate text-[13px] text-[#4a5370]">
                 <span className="text-[#8057E8]">Offers</span> {p.offer}
               </span>
@@ -202,6 +206,10 @@ function ProfileHead() {
           <p className="text-[16px] sm:text-[18px] font-semibold leading-tight text-[#172033]">{NEHA.business}</p>
           <p className="flex items-center gap-1 text-[12.5px] text-[#78809a]">
             <MapPin className="size-3" /> Chakan, Pune · Packaging manufacturer
+          </p>
+          <p className="mt-1 flex flex-wrap items-center gap-2">
+            <Verified />
+            <Rating value="4.8" count={32} />
           </p>
         </div>
       </div>

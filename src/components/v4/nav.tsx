@@ -5,15 +5,14 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
-import { VersionSwitcher } from "@/components/ui/version-switcher";
 import { useJoin } from "@/components/join/join-provider";
 import { cn, ease } from "@/lib/utils";
 
 const links = [
-  { href: "#apart", label: "The problem" },
+  { href: "#problem", label: "The problem" },
   { href: "#product", label: "How it works" },
-  { href: "#both", label: "Both sides" },
-  { href: "#connections", label: "Who it's for" },
+  { href: "#trust", label: "Trust" },
+  { href: "#audiences", label: "Who it’s for" },
 ];
 
 export function V4Nav() {
@@ -55,10 +54,6 @@ export function V4Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          {/* On phones the switcher lives in the menu, so the bar never overflows */}
-          <div className="hidden md:block">
-            <VersionSwitcher />
-          </div>
           <div className="hidden sm:block">
             <Button variant="primary" onClick={() => openJoin("both")}>
               Join early access
@@ -103,10 +98,6 @@ export function V4Nav() {
                 </li>
               ))}
             </ul>
-            <div className="mt-2 border-t border-[#e3e7f5] px-2 pt-3 md:hidden">
-              <p className="mb-2 px-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#78809a]">Version</p>
-              <VersionSwitcher />
-            </div>
             <Button
               variant="primary"
               size="lg"

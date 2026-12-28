@@ -3,12 +3,11 @@
 import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { motion, useInView } from "motion/react";
 import { ArrowDown } from "lucide-react";
-import { useStepLock } from "@/components/story/kit";
 import { cn } from "@/lib/utils";
+import { useStepLock } from "./use-step-lock";
 
 /**
- * A scene that pins to the screen and plays one step per scroll gesture, the same way
- * the V1 story does (see useStepLock). Scrolling back up is never held, and a scene never
+ * A scene that pins to the screen and plays one step per scroll gesture, (see useStepLock). Scrolling back up is never held, and a scene never
  * goes backwards: once played, it stays on its last step until the page is reloaded.
  */
 /** `hold`: ms each step needs to play in full; scrolling faster than that waits for it. */

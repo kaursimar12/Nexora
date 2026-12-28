@@ -28,11 +28,11 @@ export function Product() {
       <div className="mx-auto flex w-full max-w-[1440px] min-h-0 flex-1 flex-col px-5 pt-24 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
-            <SceneLabel n={5}>How it works</SceneLabel>
-            <h2 className="mt-3 text-[clamp(1.3rem,3vw,2.6rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
-              <Words inView text="Follow two people." />{" "}
+            <SceneLabel n={3}>How it works</SceneLabel>
+            <h2 className="mt-3 font-serif text-[clamp(1.6rem,3.6vw,3.2rem)] leading-[1.06]">
+              <Words inView text="Two journeys." />{" "}
               <span className="text-[#78809a]">
-                <Words inView delay={0.25} text="One looking. One offering." />
+                <Words inView delay={0.25} text="The buyer’s and the provider’s." />
               </span>
             </h2>
           </div>
@@ -52,8 +52,8 @@ export function Product() {
               {/* Whose journey, and where in it */}
               <div className="flex min-h-0 flex-col lg:col-span-4">
                 <div className="flex gap-2 lg:flex-wrap">
-                  <TrackTab on={track === "arjun"} photo={ARJUN.photo} title={`${ARJUN.name.split(" ")[0]} is looking`} sub={ARJUN.role} kind="need" />
-                  <TrackTab on={track === "neha"} photo={NEHA.photo} title={`${NEHA.name.split(" ")[0]} is offering`} sub={NEHA.role} kind="offer" />
+                  <TrackTab on={track === "arjun"} photo={ARJUN.photo} title={`Buyer: ${ARJUN.name.split(" ")[0]}`} sub={ARJUN.role} kind="need" />
+                  <TrackTab on={track === "neha"} photo={NEHA.photo} title={`Provider: ${NEHA.name.split(" ")[0]}`} sub={NEHA.role} kind="offer" />
                 </div>
                 <ol className="mt-4 hidden space-y-0.5 lg:block">
                   {steps.map((s, i) => {

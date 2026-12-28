@@ -38,10 +38,10 @@ export function Together() {
         transition={{ duration: 1.4, ease }}
       />
       <div className="relative mx-auto flex w-full max-w-[1440px] min-h-0 flex-1 flex-col items-center px-5 pt-24 text-center sm:px-8 lg:px-12">
-        <SceneLabel n={4} dark>
+        <SceneLabel n={2} dark>
           Nexora
         </SceneLabel>
-        <h2 className="mt-4 max-w-4xl text-[clamp(1.5rem,4vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
+        <h2 className="mt-4 max-w-4xl font-serif text-[clamp(1.9rem,4.6vw,4.1rem)] leading-[1.04]">
           <motion.span className="inline-block" initial={{ opacity: 0, y: 16 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, ease }}>
             One place to discover.
           </motion.span>{" "}
@@ -72,6 +72,25 @@ export function Together() {
         </AnimatePresence>
 
         <div className="relative mt-6 flex min-h-0 w-full max-w-4xl flex-1 items-center justify-center">
+          {/* A line from every place into the middle */}
+          <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+            {PLACES.map((p, i) => (
+              <motion.line
+                key={p.label}
+                x1={50 + p.x}
+                y1={50 + p.y}
+                x2="50"
+                y2="50"
+                stroke="#a98bff"
+                strokeWidth="1.5"
+                strokeDasharray="4 6"
+                vectorEffect="non-scaling-stroke"
+                initial={{ opacity: 0 }}
+                animate={seen && !merged ? { opacity: 0.45, strokeDashoffset: [0, -40] } : { opacity: 0 }}
+                transition={{ opacity: { duration: 0.6, delay: merged ? 0 : 0.6 + i * 0.08 }, strokeDashoffset: { duration: 2, repeat: Infinity, ease: "linear" } }}
+              />
+            ))}
+          </svg>
           {/* The scattered places: float apart, then collapse into one */}
           {PLACES.map((p, i) => (
             <motion.span
@@ -106,7 +125,17 @@ export function Together() {
               <span className="hidden text-[12px] text-[#78809a] sm:inline">What are you here for today?</span>
             </div>
             <div className="mt-3 flex items-center gap-2 rounded-2xl border border-[#e3e7f5] bg-[#f4f6ff] px-4 py-2.5 text-[13px] text-[#78809a] sm:mt-4 sm:py-3 sm:text-[14px]">
-              <Search className="size-4 shrink-0" /> <span className="truncate">Search people, businesses, services, spaces…</span>
+              <Search className="size-4 shrink-0" /> <span className="relative min-w-0 flex-1 truncate">
+                <motion.span animate={{ opacity: merged ? 0 : 1 }}>Search people, businesses, services…</motion.span>
+                <motion.span
+                  className="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap font-medium text-[#172033]"
+                  initial={{ width: "0%" }}
+                  animate={{ width: merged ? "100%" : "0%" }}
+                  transition={{ duration: 1.1, ease: "linear", delay: merged ? 1.3 : 0 }}
+                >
+                  food packaging suppliers in Pune
+                </motion.span>
+              </span>
             </div>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 sm:gap-3">
               <Action
@@ -116,7 +145,7 @@ export function Together() {
                 className="from-[#4169E1] to-[#2f52c8]"
                 icon={<Search className="size-4.5" />}
                 title="I need something"
-                sub="A supplier, a tutor, an office, an expert…"
+                sub="A supplier, a chef, equipment, a caterer…"
                 cta="Start discovering"
               />
               <Action

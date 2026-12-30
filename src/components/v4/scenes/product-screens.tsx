@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { Bell, Box, Check, Clock, ImagePlus, MapPin, MousePointer2, Package, Search, Send, ShoppingBag, Sparkles, Truck } from "lucide-react";
+import { Bell, Box, Check, Clock, ImagePlus, MapPin, MousePointer2, Package, Search, Send, ShoppingBag, Store, Truck } from "lucide-react";
 import { LogoMark } from "@/components/ui/logo";
 import { cn, ease } from "@/lib/utils";
 import { ARJUN, ENQUIRY, NEHA, PROVIDERS, REPLY } from "../data";
@@ -92,7 +92,7 @@ function AHome() {
           )}
         </motion.div>
         <motion.div {...pop(3)} className="rounded-2xl border border-[#e3e7f5] bg-[#faf8ff] p-5 text-[#172033]">
-          <Sparkles className="size-5 text-[#8057E8]" />
+          <Store className="size-5 text-[#8057E8]" />
           <p className="mt-6 text-[15px] sm:text-[17px] font-semibold">I have something to offer</p>
           <p className="text-[12.5px] text-[#78809a]">Show what you do</p>
         </motion.div>
@@ -243,7 +243,7 @@ function ADetails() {
     [<ShoppingBag key="a" className="size-4" />, "Minimum order", "500 units"],
     [<Clock key="b" className="size-4" />, "Lead time", "7 to 10 days"],
     [<Truck key="c" className="size-4" />, "Delivers to", "Pune and Mumbai"],
-    [<Sparkles key="d" className="size-4" />, "Custom printing", "Yes, with your logo"],
+    [<Store key="d" className="size-4" />, "Custom printing", "Yes, with your logo"],
   ];
   return (
     <div>

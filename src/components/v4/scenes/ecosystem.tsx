@@ -1,16 +1,17 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Briefcase, Store, Truck, UserRound } from "lucide-react";
+import { Briefcase, Building2, Truck, UserRound } from "lucide-react";
 import { LogoMark } from "@/components/ui/logo";
 import { cn, ease } from "@/lib/utils";
 import { PinScene, usePinned } from "../pin";
+import { Thread } from "../thread";
 import { SceneLabel } from "../ui";
 
 /** The four groups sit in the corners of the diagram (positions in %). */
 const NODES = [
   { name: "Individuals", icon: UserRound, x: 16, y: 16 },
-  { name: "Businesses", icon: Store, x: 84, y: 16 },
+  { name: "Businesses", icon: Building2, x: 84, y: 16 },
   { name: "Suppliers", icon: Truck, x: 84, y: 84 },
   { name: "Professionals", icon: Briefcase, x: 16, y: 84 },
 ];
@@ -35,13 +36,21 @@ export function Ecosystem() {
   const all = seen && step >= 1;
 
   return (
-    <PinScene id="vision" pinRef={ref} count={3} step={step} skip={skip} className="bg-[#f4f6ff]">
+    <PinScene
+      id="vision"
+      pinRef={ref}
+      count={3}
+      step={step}
+      skip={skip}
+      className="bg-[#f4f6ff]"
+      thread={<Thread strands={[{ d: "M50 0 C 50 12, 6 18, 6 50 C 6 82, 50 88, 50 100" }]} />}
+    >
       <div className="mx-auto flex w-full max-w-[1280px] min-h-0 flex-1 flex-col items-center px-5 pt-24 text-center sm:px-8">
         <SceneLabel n={7}>The bigger picture</SceneLabel>
         <div className="mt-3 min-h-[6.5rem]">
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.45, ease }}>
-              <h2 className="font-serif text-[clamp(1.7rem,3.8vw,3.1rem)] leading-[1.05] text-[#172033]">{COPY[step].title}</h2>
+              <h2 className="font-semibold tracking-[-0.03em] text-[clamp(1.39rem,3.1vw,2.5rem)] leading-[1.05] text-[#172033]">{COPY[step].title}</h2>
               <p className="mx-auto mt-2 max-w-xl text-[14.5px] leading-snug text-[#4a5370]">{COPY[step].text}</p>
             </motion.div>
           </AnimatePresence>

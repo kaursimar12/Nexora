@@ -2,10 +2,11 @@
 
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CircleAlert, Search, Sparkles } from "lucide-react";
+import { CircleAlert, Search, Store } from "lucide-react";
 import { cn, ease } from "@/lib/utils";
 import { ARJUN, NEHA } from "../data";
 import { PinScene, usePinned, useWide } from "../pin";
+import { Thread } from "../thread";
 import { Face, SceneLabel, Words } from "../ui";
 import { BrochureArt, CallArt, PlatformsArt, SearchArt } from "./problem-art";
 
@@ -28,10 +29,18 @@ export function Scattered() {
   const shown = STORIES.filter((s) => wide || s.kind === (step === 0 ? "need" : "offer"));
 
   return (
-    <PinScene id="problem" pinRef={ref} count={3} step={step} skip={skip} className="bg-[#f4f6ff]">
+    <PinScene
+      id="problem"
+      pinRef={ref}
+      count={3}
+      step={step}
+      skip={skip}
+      className="bg-[#f4f6ff]"
+      thread={<Thread strands={[{ d: "M50 0 C 50 26, 97 16, 97 52 C 97 84, 50 80, 50 100" }]} />}
+    >
       <div className="mx-auto flex w-full max-w-[1440px] min-h-0 flex-1 flex-col px-5 pt-24 sm:px-8 lg:px-12">
         <SceneLabel n={1}>The problem</SceneLabel>
-        <h2 className="mt-4 max-w-4xl font-serif text-[clamp(1.7rem,3.8vw,3.3rem)] leading-[1.06] text-[#172033]">
+        <h2 className="mt-4 max-w-4xl font-semibold tracking-[-0.03em] text-[clamp(1.39rem,3.1vw,2.7rem)] leading-[1.06] text-[#172033]">
           <Words inView text="Finding the right business" /> <Words inView delay={0.3} text="is still hard work." />
         </h2>
 
@@ -69,7 +78,7 @@ export function Scattered() {
                 >
                   <p className={cn("col-span-2 flex items-center gap-2 text-[12.5px] font-semibold", need ? "text-[#2a4fc4]" : "text-[#5b34c7]")}>
                     <Face src={person.photo} size={28} />
-                    {need ? <Search className="size-3.5" /> : <Sparkles className="size-3.5" />}
+                    {need ? <Search className="size-3.5" /> : <Store className="size-3.5" />}
                     {person.name.split(" ")[0]} is {need ? "looking" : "offering"}
                   </p>
                   <div className="min-h-0 flex-1 py-1 sm:py-3">

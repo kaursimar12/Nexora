@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Search, Sparkles, Store, X } from "lucide-react";
+import { Check, Search, ArrowLeftRight, Store, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "@/components/ui/logo";
 import { cn, ease } from "@/lib/utils";
@@ -11,7 +11,7 @@ import { joinWaitlist, type JoinIntent } from "@/lib/waitlist";
 const intents: Array<{ value: JoinIntent; label: string; hint: string; icon: typeof Store }> = [
   { value: "offer", label: "Offer something", hint: "Skills, services, products", icon: Store },
   { value: "discover", label: "Find something", hint: "People, services, resources", icon: Search },
-  { value: "both", label: "Both", hint: "Most people do", icon: Sparkles },
+  { value: "both", label: "Both", hint: "Most people do", icon: ArrowLeftRight },
 ];
 
 type JoinDialogProps = { open: boolean; initialIntent: JoinIntent; onClose: () => void };

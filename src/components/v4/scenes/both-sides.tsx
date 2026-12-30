@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowDownLeft, ArrowUpRight, Check, Search, Sparkles } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Check, Search, Store } from "lucide-react";
 import { cn, ease } from "@/lib/utils";
 import { ARJUN, ARJUN_NEEDS, ARJUN_OFFERS } from "../data";
 import { PinScene, usePinned } from "../pin";
+import { Thread } from "../thread";
 import { Face, PreviewNote, SceneLabel, Words } from "../ui";
 
 type Mode = "offer" | "need";
@@ -21,11 +22,26 @@ export function BothSides() {
   const week = step >= 2;
 
   return (
-    <PinScene id="both" pinRef={ref} count={3} step={step} skip={skip} className="bg-[#f4f6ff]">
+    <PinScene
+      id="both"
+      pinRef={ref}
+      count={3}
+      step={step}
+      skip={skip}
+      className="bg-[#f4f6ff]"
+      thread={
+        <Thread
+          strands={[
+            { d: "M50 0 C 50 9, 53 16, 50 25 C 47 34, 47 41, 50 50 C 53 59, 53 66, 50 75 C 47 84, 50 91, 50 100", color: "need" },
+            { d: "M50 0 C 50 9, 47 16, 50 25 C 53 34, 53 41, 50 50 C 47 59, 47 66, 50 75 C 53 84, 50 91, 50 100", color: "offer" },
+          ]}
+        />
+      }
+    >
       <div className="mx-auto grid w-full max-w-[1440px] min-h-0 flex-1 content-center items-center gap-6 px-5 pt-20 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pt-16">
         <div>
           <SceneLabel n={5}>Both sides</SceneLabel>
-          <h2 className="mt-4 font-serif text-[clamp(1.45rem,4.2vw,3.8rem)] leading-[1.04]">
+          <h2 className="mt-4 font-semibold tracking-[-0.03em] text-[clamp(1.19rem,3.4vw,3.1rem)] leading-[1.04]">
             <Words inView text="Today you need something." />{" "}
             <span className="bg-gradient-to-r from-[#4169E1] to-[#8057E8] bg-clip-text text-transparent">
               <Words inView delay={0.3} text="Tomorrow, someone may need what you offer." />
@@ -108,7 +124,7 @@ export function BothSides() {
                   onClick={() => choose("offer")}
                   className={cn("relative flex h-10 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium transition-colors", mode === "offer" ? "text-white" : "text-[#4a5370]")}
                 >
-                  <Sparkles className="size-4" /> What I offer
+                  <Store className="size-4" /> What I offer
                 </button>
               </div>
 
@@ -132,7 +148,7 @@ export function BothSides() {
                       >
                         <span className="flex items-center gap-3 text-[15px] font-medium text-[#172033]">
                           <span className={cn("grid size-7 place-items-center rounded-lg text-white", mode === "offer" ? "bg-[#8057E8]" : "bg-[#4169E1]")}>
-                            {mode === "offer" ? <Sparkles className="size-3.5" /> : <Search className="size-3.5" />}
+                            {mode === "offer" ? <Store className="size-3.5" /> : <Search className="size-3.5" />}
                           </span>
                           {t}
                         </span>

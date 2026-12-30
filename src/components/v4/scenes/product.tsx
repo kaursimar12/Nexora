@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Search, Sparkles } from "lucide-react";
+import { Check, Search, Store } from "lucide-react";
 import { cn, ease } from "@/lib/utils";
 import { ARJUN, ARJUN_STEPS, NEHA, NEHA_STEPS } from "../data";
 import { Browser, Face, PreviewNote, SceneLabel, Words } from "../ui";
 import { PinScene, usePinned } from "../pin";
+import { Thread } from "../thread";
 import { ArjunScreen, NehaScreen } from "./product-screens";
 
 const TOTAL = ARJUN_STEPS.length + NEHA_STEPS.length + 1;
@@ -13,7 +14,7 @@ type Track = "arjun" | "neha";
 
 /**
  * Thirteen steps, one per scroll: Arjun's six (looking), Neha's six (offering), then the two meet.
- * Like every V4 scene, it only moves forward and stays on its last step when you scroll back up.
+ * Scrolling back up steps back through them.
  */
 export function Product() {
   const { ref, step: g, seen, skip } = usePinned(TOTAL);
@@ -24,12 +25,27 @@ export function Product() {
   const blue = track === "arjun";
 
   return (
-    <PinScene id="product" pinRef={ref} count={TOTAL} step={g} skip={skip} className="bg-white">
+    <PinScene
+      id="product"
+      pinRef={ref}
+      count={TOTAL}
+      step={g}
+      skip={skip}
+      className="bg-white"
+      thread={
+        <Thread
+          strands={[
+            { d: "M50 0 C 50 10, 1.5 12, 1.5 40 L 1.5 66 C 1.5 90, 50 90, 50 100", color: "need", dim: !meet && !blue },
+            { d: "M50 0 C 50 10, 98.5 12, 98.5 40 L 98.5 66 C 98.5 90, 50 90, 50 100", color: "offer", dim: !meet && blue },
+          ]}
+        />
+      }
+    >
       <div className="mx-auto flex w-full max-w-[1440px] min-h-0 flex-1 flex-col px-5 pt-24 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
             <SceneLabel n={3}>How it works</SceneLabel>
-            <h2 className="mt-3 font-serif text-[clamp(1.6rem,3.6vw,3.2rem)] leading-[1.06]">
+            <h2 className="mt-3 font-semibold tracking-[-0.03em] text-[clamp(1.31rem,3.0vw,2.6rem)] leading-[1.06]">
               <Words inView text="Two journeys." />{" "}
               <span className="text-[#78809a]">
                 <Words inView delay={0.25} text="The buyer’s and the provider’s." />
@@ -71,19 +87,10 @@ export function Product() {
                         </span>
                         <span>
                           <span className={cn("block text-[14.5px] font-semibold transition-colors", on ? "text-[#172033]" : done ? "text-[#4a5370]" : "text-[#9aa1b7]")}>{s.title}</span>
-                          <AnimatePresence initial={false}>
-                            {on && (
-                              <motion.span
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.35, ease }}
-                                className="block overflow-hidden text-[13px] leading-snug text-[#78809a]"
-                              >
-                                {s.text}
-                              </motion.span>
-                            )}
-                          </AnimatePresence>
+                          {/* CSS, not motion: animating to "auto" height resets the scroll position, which interrupts scrolling. */}
+                          <span className={cn("grid transition-[grid-template-rows,opacity] duration-300", on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+                            <span className="overflow-hidden text-[13px] leading-snug text-[#78809a]">{s.text}</span>
+                          </span>
                         </span>
                       </li>
                     );
@@ -141,7 +148,7 @@ function TrackTab({ on, photo, title, sub, kind }: { on: boolean; photo: string;
       <Face src={photo} size={40} className="max-lg:size-8!" />
       <span className="min-w-0">
         <span className={cn("flex items-center gap-1.5 truncate text-[13px] font-semibold lg:text-[15px]", need ? "text-[#2a4fc4]" : "text-[#5b34c7]")}>
-          {need ? <Search className="size-3.5" /> : <Sparkles className="size-3.5" />}
+          {need ? <Search className="size-3.5" /> : <Store className="size-3.5" />}
           {title}
         </span>
         <span className="hidden text-[12.5px] text-[#78809a] lg:block">{sub}</span>

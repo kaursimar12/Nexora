@@ -38,7 +38,7 @@ export function V4Nav() {
         transition={{ duration: 0.8, ease }}
         className={cn(
           "relative mx-auto flex h-14 max-w-[1440px] items-center justify-between rounded-full border pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-500",
-          scrolled || open ? "border-[#e3e7f5] bg-white/90 shadow-card backdrop-blur-xl" : "border-transparent bg-transparent",
+          scrolled || open ? "border-[#e3e7f5] bg-white/95 shadow-card" : "border-transparent bg-transparent",
         )}
       >
         <a href="#top" aria-label="Nexora home" className="rounded-full text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">

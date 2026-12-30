@@ -1,23 +1,52 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { motion, useInView } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useStepLock } from "./use-step-lock";
+
+/** How much scrolling each step takes, as a share of the screen height. */
+const STEP = 0.35;
+/** A little extra at the end, so the last step is seen before the scene moves off. */
+const TAIL = 0.2;
 
 /**
- * A scene that pins to the screen and plays one step per scroll gesture, (see useStepLock). Scrolling back up is never held, and a scene never
- * goes backwards: once played, it stays on its last step until the page is reloaded.
+ * A scene that stays on screen while you scroll and plays one step for each stretch of scrolling.
+ * The scroll itself is never blocked or moved and the page never changes height, so moving between
+ * sections is as smooth as anywhere else. Scrolling back up steps back through the story.
+ *
+ * `ref` goes on the screen-high scene; its parent is the taller track it sticks inside.
  */
-/** `hold`: ms each step needs to play in full; scrolling faster than that waits for it. */
-export function usePinned(count: number, hold = 0) {
+export function usePinned(count: number) {
   const ref = useRef<HTMLElement>(null);
-  const [raw, setStep] = useState(0);
-  const skip = useStepLock(ref, count, setStep, hold);
+  const [step, setStep] = useState(0);
   // Nothing animates until the scene is actually on screen.
   const seen = useInView(ref, { once: true, amount: 0.85 });
-  return { ref, step: Math.min(raw, count - 1), seen, skip };
+  const last = count - 1;
+
+  useEffect(() => {
+    const track = ref.current?.parentElement;
+    if (!track) return;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const n = Math.floor(-track.getBoundingClientRect().top / (window.innerHeight * STEP) + 0.25);
+      setStep(Math.min(last, Math.max(0, n)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [last]);
+
+  const skip = () => ref.current?.parentElement?.nextElementSibling?.scrollIntoView({ behavior: "smooth" });
+
+  return { ref, step: Math.min(step, last), seen, skip };
 }
 
 const subscribeWide = (cb: () => void) => {
@@ -34,7 +63,7 @@ export function useWide() {
   );
 }
 
-/** The full-screen frame every pinned scene sits in. */
+/** The track a pinned scene scrolls through, and the full-screen frame that sticks inside it. */
 export function PinScene({
   id,
   pinRef,
@@ -44,6 +73,7 @@ export function PinScene({
   step,
   skip,
   dark = false,
+  thread,
 }: {
   id: string;
   pinRef: React.RefObject<HTMLElement | null>;
@@ -53,10 +83,14 @@ export function PinScene({
   step: number;
   skip: () => void;
   dark?: boolean;
+  /** This scene's piece of the page-long line, drawn behind its content. */
+  thread?: ReactNode;
 }) {
-  const done = step >= count - 1;
+  const finished = step >= count - 1;
   return (
-    <section id={id} ref={pinRef} className={cn("relative flex h-svh flex-col overflow-hidden [overflow-anchor:none]", className)}>
+    <div id={id} style={{ height: `${100 + ((count - 1) * STEP + TAIL) * 100}svh` }}>
+    <section ref={pinRef} className={cn("sticky top-0 isolate flex h-svh flex-col overflow-hidden [overflow-anchor:none]", className)}>
+      {thread}
       <div className="relative flex min-h-0 flex-1 flex-col">{children}</div>
       {/* Where we are in this scene, and a way out */}
       <div className="relative z-10 flex shrink-0 items-center justify-between gap-4 px-5 pb-5 pt-2 sm:px-8 lg:px-12">
@@ -71,12 +105,12 @@ export function PinScene({
           ))}
         </div>
         <p className={cn("flex items-center gap-4 text-[12.5px]", dark ? "text-white/60" : "text-[#78809a]")}>
-          {!done && (
+          {!finished && (
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               <ArrowDown className="size-3.5" /> Scroll to continue
             </span>
           )}
-          {!done && (
+          {!finished && (
             <button type="button" onClick={skip} className={cn("underline-offset-4 hover:underline", dark ? "hover:text-white" : "hover:text-[#172033]")}>
               Skip
             </button>
@@ -84,5 +118,6 @@ export function PinScene({
         </p>
       </div>
     </section>
+    </div>
   );
 }

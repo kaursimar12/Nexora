@@ -1,25 +1,31 @@
 "use client";
 
-import { ArrowRight, Briefcase, Search, Sparkles, Store, Truck, UserRound } from "lucide-react";
+import { ArrowRight, Briefcase, Building2, Search, Store, Truck, UserRound } from "lucide-react";
 import { useJoin } from "@/components/join/join-provider";
 import { AUDIENCES, LAUNCH } from "../data";
+import { Thread } from "../thread";
 import { Rise, SceneLabel, Words } from "../ui";
 
-const ICONS = { Businesses: Store, Professionals: Briefcase, Suppliers: Truck, Individuals: UserRound };
+const ICONS = { Businesses: Building2, Professionals: Briefcase, Suppliers: Truck, Individuals: UserRound };
 
 /** Four groups, one card each, all built the same way. */
 export function Audiences() {
   const { openJoin } = useJoin();
   return (
-    <section id="audiences" className="flex min-h-svh flex-col justify-center bg-white py-24">
+    <section id="audiences" className="relative isolate flex min-h-svh flex-col justify-center bg-white py-24">
+      <Thread strands={[{ d: "M50 0 C 50 10, 97 10, 97 34 L 97 70 C 97 90, 50 90, 50 100" }]} />
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <SceneLabel n={6}>Who it&apos;s for</SceneLabel>
-        <h2 className="mt-4 max-w-4xl font-serif text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.04] text-[#172033]">
+        <h2 className="mt-4 max-w-5xl font-semibold tracking-[-0.03em] text-[clamp(1.64rem,3.6vw,3.0rem)] leading-[1.04] text-[#172033]">
           <Words inView text="Starting with the food business, in one city." />
         </h2>
         <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-[#4a5370]">{LAUNCH.why}</p>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative mt-6 hidden h-16 lg:block">
+          <span className="absolute left-1/2 top-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8057E8] ring-4 ring-[#8057E8]/20" />
+          <Thread className="z-0" strands={[12.5, 37.5, 62.5, 87.5].map((x) => ({ d: `M50 0 C 50 60, ${x} 30, ${x} 100` }))} />
+        </div>
+        <ul className="mt-10 grid lg:mt-0 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {AUDIENCES.map((a, i) => {
             const Icon = ICONS[a.name];
             return (
@@ -39,7 +45,7 @@ export function Audiences() {
                     </div>
                     <div>
                       <dt className="flex items-center gap-1.5 text-[12px] font-semibold text-[#8057E8]">
-                        <Sparkles className="size-3.5" /> Offer
+                        <Store className="size-3.5" /> Offer
                       </dt>
                       <dd className="mt-0.5 text-[#172033]">{a.offer}</dd>
                     </div>

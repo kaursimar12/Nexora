@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
-import { BadgeCheck, Clock, MapPin, MessageCircle, Phone, PhoneOff, Search, Send, Sparkles, Star, X } from "lucide-react";
+import { animate, AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { BadgeCheck, Clock, MapPin, MessageCircle, Phone, PhoneOff, Search, Send, Store, Star, X } from "lucide-react";
 import { useJoin } from "@/components/join/join-provider";
 import { cn, ease } from "@/lib/utils";
 import { NEHA, PROFILE } from "../data";
+import { Thread } from "../thread";
 import { Face, PreviewNote, Rating, Rise, SceneLabel, Verified, Words } from "../ui";
 
 const TABS = ["Offerings", "Requirements", "Reviews"] as const;
@@ -27,11 +28,12 @@ export function Profile() {
   const { openJoin } = useJoin();
 
   return (
-    <section id="trust" className="flex min-h-svh flex-col justify-center bg-[#fffaf3] py-24">
+    <section id="trust" className="relative isolate flex min-h-svh flex-col justify-center bg-[#fffaf3] py-24">
+      <Thread strands={[{ d: "M50 0 C 50 12, 97 12, 97 45 C 97 78, 50 86, 50 100" }]} />
       <div className="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <div>
           <SceneLabel n={4}>Trust</SceneLabel>
-          <h2 className="mt-4 font-serif text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.04] text-[#172033]">
+          <h2 className="mt-4 font-semibold tracking-[-0.03em] text-[clamp(1.64rem,3.6vw,3.0rem)] leading-[1.04] text-[#172033]">
             <Words inView text="Know who you’re dealing with, before you call." />
           </h2>
           <ul className="mt-8 space-y-5">
@@ -50,7 +52,7 @@ export function Profile() {
             ))}
           </ul>
           <button type="button" onClick={() => openJoin("offer")} className="btn-primary mt-9 inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold">
-            <Sparkles className="size-4" /> Create your business profile
+            <Store className="size-4" /> Create your business profile
           </button>
           <p className="mt-3 text-[13px] text-[#78809a]">Join early and your page is there when buyers start searching.</p>
         </div>
@@ -71,11 +73,14 @@ export function Profile() {
               <Face src={NEHA.photo} size={44} />
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Verified />
-              <Rating value="4.8" count={32} />
-              <span className="inline-flex items-center gap-1 text-[12px] text-[#4a5370]">
+              {/* Each signal lands in turn: checked, then rated, then how fast they answer */}
+              <motion.span className="inline-flex" initial={{ opacity: 0, scale: 2.4, rotate: -14 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ type: "spring", stiffness: 260, damping: 15, delay: 0.5 }}>
+                <Verified />
+              </motion.span>
+              <Score />
+              <motion.span className="inline-flex items-center gap-1 text-[12px] text-[#4a5370]" initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 1 }} transition={{ duration: 0.5, delay: 2 }}>
                 <Clock className="size-3.5" /> Usually replies within a day
-              </span>
+              </motion.span>
             </div>
 
             <div className="mt-5 flex gap-1 border-b border-[#eef1f8]" role="tablist" aria-label={`${NEHA.business} profile`}>
@@ -97,7 +102,7 @@ export function Profile() {
                     PROFILE.offerings.map((o) => (
                       <li key={o.name} className="flex items-center justify-between gap-3 rounded-2xl bg-[#faf8ff] px-4 py-3 text-[14px]">
                         <span className="flex items-center gap-2.5 font-medium text-[#172033]">
-                          <Sparkles className="size-4 text-[#8057E8]" /> {o.name}
+                          <Store className="size-4 text-[#8057E8]" /> {o.name}
                         </span>
                         <span className="text-[12.5px] text-[#78809a]">{o.detail}</span>
                       </li>
@@ -146,6 +151,25 @@ export function Profile() {
         </Rise>
       </div>
     </section>
+  );
+}
+
+/** The rating and review count climb to their values when first seen. */
+function Score() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true, amount: 1 });
+  const reduce = useReducedMotion();
+  const [k, setK] = useState(0);
+  useEffect(() => {
+    if (!seen || reduce) return;
+    const controls = animate(0, 1, { duration: 1.4, delay: 0.8, ease: "easeOut", onUpdate: setK });
+    return () => controls.stop();
+  }, [seen, reduce]);
+  const t = reduce ? 1 : k;
+  return (
+    <span ref={ref} className="inline-flex tabular-nums">
+      <Rating value={(4.8 * t).toFixed(1)} count={Math.round(32 * t)} />
+    </span>
   );
 }
 

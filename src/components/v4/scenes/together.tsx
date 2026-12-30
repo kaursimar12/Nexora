@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, BookOpen, FileText, Globe, Inbox, MessageCircle, Phone, Search, Share2, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, FileText, Globe, Inbox, MessageCircle, Phone, Search, Share2, Store } from "lucide-react";
 import { LogoMark } from "@/components/ui/logo";
 import { useJoin } from "@/components/join/join-provider";
 import { cn, ease } from "@/lib/utils";
 import { PinScene, usePinned } from "../pin";
+import { Thread } from "../thread";
 import { SceneLabel } from "../ui";
 
 // The scattered places from the scene before, floating around the screen (positions in % of the stage).
@@ -30,7 +31,16 @@ export function Together() {
   const actions = seen && step >= 2;
 
   return (
-    <PinScene id="nexora" pinRef={ref} count={3} step={step} skip={skip} dark className="bg-[#172554] text-white">
+    <PinScene
+      id="nexora"
+      pinRef={ref}
+      count={3}
+      step={step}
+      skip={skip}
+      dark
+      className="bg-[#172554] text-white"
+      thread={<Thread strands={[{ d: "M50 0 C 50 12, 6 18, 6 50 C 6 82, 50 88, 50 100" }]} />}
+    >
       <motion.div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-[60%] size-[70rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(128_87_232/0.4),rgb(65_105_225/0.2)_45%,transparent)]"
@@ -41,7 +51,7 @@ export function Together() {
         <SceneLabel n={2} dark>
           Nexora
         </SceneLabel>
-        <h2 className="mt-4 max-w-4xl font-serif text-[clamp(1.9rem,4.6vw,4.1rem)] leading-[1.04]">
+        <h2 className="mt-4 max-w-4xl font-semibold tracking-[-0.03em] text-[clamp(1.56rem,3.8vw,3.4rem)] leading-[1.04]">
           <motion.span className="inline-block" initial={{ opacity: 0, y: 16 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, ease }}>
             One place to discover.
           </motion.span>{" "}
@@ -153,7 +163,7 @@ export function Together() {
                 delay={0.3}
                 onClick={() => openJoin("offer")}
                 className="from-[#8057E8] to-[#6337d6]"
-                icon={<Sparkles className="size-4.5" />}
+                icon={<Store className="size-4.5" />}
                 title="I have something to offer"
                 sub="Products, services, skills, space…"
                 cta="Start showcasing"
